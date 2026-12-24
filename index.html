@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SEVENBOOK | ห้องสมุดนิทานออนไลน์</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- แถบข้อความด้านบน -->
+    <div class="top-bar">
+        ✦ WELCOME TO SEVENBOOK ✦
+    </div>
+
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg"
+                     alt="SEVENBOOK">
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="active">
+                    หน้าแรก
+                </a>
+
+                <a href="books.html">
+                    หนังสือทั้งหมด
+                </a>
+
+                <a href="return.html">
+                    คืนหนังสือ
+                </a>
+
+                <a href="history.html">
+                    ประวัติยืม-คืน
+                </a>
+            </nav>
+
+            <div class="nav-auth" id="navAuth">
+
+                <a href="login.html"
+                   class="btn btn-outline">
+                    เข้าสู่ระบบ
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-yellow">
+                    สมัครสมาชิก
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <main>
+
+
+<!-- Banner หน้าแรก -->
+
+<section class="page-banner">
+
+    <span class="eyebrow">
+        ✦ RECOMMENDED STORYBOOK ✦
+    </span>
+
+    <h1>หนังสือนิทานแนะนำ</h1>
+
+</section>
+
+
+    
+<section class="search-section">
+
+    <form class="search-box"
+          action="books.html"
+          method="GET">
+
+        <!-- ช่องค้นหาหนังสือ -->
+        <div class="search-input-group">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="search"
+                   name="q"
+                   placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง..."
+                   aria-label="ค้นหาหนังสือ">
+
+        </div>
+
+        <!-- เลือกหมวดหมู่ -->
+        <div class="search-category">
+
+            <select name="category"
+                    aria-label="เลือกหมวดหมู่หนังสือ">
+
+                <option value="">
+                    ทุกหมวดหมู่
+                </option>
+
+                <option value="นิทานอีสป">
+                    นิทานอีสป
+                </option>
+
+                <option value="นิทานคลาสสิก">
+                    นิทานคลาสสิก
+                </option>
+
+                <option value="นิทานแฟนตาซี">
+                    นิทานแฟนตาซี
+                </option>
+
+            </select>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </div>
+
+        <!-- ปุ่มค้นหา -->
+        <button type="submit"
+                class="btn btn-yellow">
+            ค้นหา
+        </button>
+
+    </form>
+
+</section>
+
+
+        <!-- จำนวนหนังสือ -->
+        <section class="container stats-section">
+
+            <div class="stat-card stat-blue">
+                <i class="fa-solid fa-book"></i>
+                <div>
+                    <p>หนังสือทั้งหมด</p>
+                    <h2>
+                        <span id="totalBooks">—</span> เล่ม
+                    </h2>
+                </div>
+            </div>
+
+            <div class="stat-card stat-orange">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <div>
+                    <p>กำลังถูกยืม</p>
+                    <h2>
+                        <span id="borrowedBooks">—</span> เล่ม
+                    </h2>
+                </div>
+            </div>
+
+            <div class="stat-card stat-yellow">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <p>พร้อมให้ยืม</p>
+                    <h2>
+                        <span id="availableBooks">—</span> เล่ม
+                    </h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- หนังสือแนะนำ -->
+        <section class="container section">
+
+            <div class="book-grid" id="featuredBooks">
+                <p>กำลังโหลดหนังสือ...</p>
+            </div>
+
+            <div class="view-all">
+            <a href="books.html" class="btn btn-primary">
+        ดูหนังสือทั้งหมด
+            <i class="fa-solid fa-arrow-right"></i>
+             </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div>
+                <img src="images/logo.svg"
+                     class="footer-logo"
+                     alt="SEVENBOOK">
+
+            </div>
+
+            <div>
+                <h3>เมนูเว็บไซต์</h3>
+                <a href="index.html">หน้าแรก</a>
+                <a href="books.html">หนังสือทั้งหมด</a>
+                <a href="return.html">คืนหนังสือ</a>
+            </div>
+
+            <div>
+                <h3>สมาชิก</h3>
+                <a href="login.html">เข้าสู่ระบบ</a>
+                <a href="register.html">สมัครสมาชิก</a>
+                <a href="profile.html">โปรไฟล์ของฉัน</a>
+                <a href="history.html">ประวัติการยืม</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 SEVENBOOK. All rights reserved.
+        </div>
+
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
