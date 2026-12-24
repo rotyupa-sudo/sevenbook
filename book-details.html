@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>รายละเอียดหนังสือ | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/book-details.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="details">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <!-- Page Banner -->
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ BOOK DETAILS ✦
+            </span>
+
+            <h1>รายละเอียดหนังสือ</h1>
+
+        </section>
+
+        <!-- รายละเอียดหนังสือ -->
+
+        <section class="container detail-section">
+
+            <div id="bookDetails">
+
+                <p class="loading-message">
+                    กำลังโหลดรายละเอียดหนังสือ...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- หนังสือที่คุณอาจสนใจ -->
+
+        <section class="container section related-section"
+                 id="relatedSection"
+                 hidden>
+
+            <div class="section-heading">
+
+                <p>YOU MAY ALSO LIKE</p>
+
+                <h2>หนังสือที่คุณอาจสนใจ</h2>
+
+            </div>
+
+            <div class="book-grid"
+                 id="relatedBooks"></div>
+
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module" src="js/books.js"></script>
+
+</body>
+
+</html>

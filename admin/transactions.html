@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ประวัติการยืม–คืน | SEVENBOOK ADMIN</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-brand">
+
+                <img src="../images/logo.svg"
+                     alt="SEVENBOOK">
+
+                <span>ADMIN PANEL</span>
+
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+
+                </a>
+
+                <a href="members.html">
+
+                    <i class="fa-solid fa-users"></i>
+                    จัดการสมาชิก
+
+                </a>
+
+                <a href="books.html">
+
+                    <i class="fa-solid fa-book"></i>
+                    จัดการหนังสือ
+
+                </a>
+
+                <a href="borrowed.html">
+
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    หนังสือที่ถูกยืม
+
+                </a>
+
+                <a href="transactions.html"
+                   class="active">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    ประวัติการยืม–คืน
+
+                </a>
+
+                <a href="../index.html">
+
+                    <i class="fa-solid fa-house"></i>
+                    กลับหน้าเว็บไซต์
+
+                </a>
+
+                <button type="button"
+                        id="adminLogout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    ออกจากระบบ
+
+                </button>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                SEVENBOOK © 2026
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="admin-main borrowed-main">
+
+            <!-- Header -->
+
+            <header class="admin-topbar">
+
+                <div class="borrowed-header-title">
+
+                    <button type="button"
+                            id="menuToggle"
+                            class="admin-menu-toggle"
+                            aria-label="เปิดเมนู">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1>ประวัติการยืม–คืน</h1>
+
+                        <p>ตรวจสอบประวัติการใช้งานของสมาชิก</p>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-user">
+
+                    <i class="fa-solid fa-circle-user"></i>
+
+                    <div>
+
+                        <strong id="adminName">
+                            ผู้ดูแลระบบ
+                        </strong>
+
+                        <small>ADMINISTRATOR</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="borrowed-content">
+
+                <!-- Banner -->
+
+                <div class="borrowed-banner">
+
+                    <div>
+
+                        <span>SEVENBOOK MANAGEMENT</span>
+
+                        <h2>ประวัติการยืม–คืนหนังสือ</h2>
+
+                        <p>
+                            ตรวจสอบ ค้นหา และส่งออก
+                            ประวัติการยืม–คืนหนังสือทั้งหมด
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+                <!-- Message -->
+
+                <div id="adminMessage"
+                     class="admin-message"
+                     role="status">
+
+                    กำลังโหลดข้อมูล...
+
+                </div>
+
+                <div id="transactionsContent" hidden>
+
+                    <!-- Statistics -->
+
+                    <div class="transaction-stats">
+
+                        <article class="borrowed-stat">
+
+                            <div class="borrowed-stat-icon blue">
+
+                                <i class="fa-solid fa-list"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>รายการทั้งหมด</p>
+
+                                <h2 id="totalTransactions">0</h2>
+
+                                <small>ประวัติการยืมทั้งหมด</small>
+
+                            </div>
+
+                        </article>
+
+                        <article class="borrowed-stat">
+
+                            <div class="borrowed-stat-icon yellow">
+
+                                <i class="fa-solid fa-book-open"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>กำลังยืม</p>
+
+                                <h2 id="activeTransactions">0</h2>
+
+                                <small>ยังไม่ครบกำหนดคืน</small>
+
+                            </div>
+
+                        </article>
+
+                        <article class="borrowed-stat">
+
+                            <div class="borrowed-stat-icon green">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>คืนหนังสือแล้ว</p>
+
+                                <h2 id="returnedTransactions">0</h2>
+
+                                <small>รวมรายการคืนล่าช้า</small>
+
+                            </div>
+
+                        </article>
+
+                        <article class="borrowed-stat">
+
+                            <div class="borrowed-stat-icon orange">
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>เกินกำหนดคืน</p>
+
+                                <h2 id="overdueTransactions">0</h2>
+
+                                <small>ยังไม่ได้คืนหนังสือ</small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                    <!-- Table Card -->
+
+                    <section class="borrowed-table-card">
+
+                        <div class="borrowed-section-heading">
+
+                            <div>
+
+                                <h2>ประวัติการยืม–คืนทั้งหมด</h2>
+
+                                <p id="transactionResult">
+                                    พบ 0 รายการ
+                                </p>
+
+                            </div>
+
+                            <div class="transaction-actions">
+
+                                <button type="button"
+                                        id="refreshBtn"
+                                        class="borrowed-refresh">
+
+                                    <i class="fa-solid fa-rotate"></i>
+                                    รีเฟรช
+
+                                </button>
+
+                                <button type="button"
+                                        id="exportBtn"
+                                        class="transaction-export">
+
+                                    <i class="fa-solid fa-file-csv"></i>
+                                    ส่งออก CSV
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Search and Status -->
+
+                        <div class="borrowed-filters">
+
+                            <div class="borrowed-search">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search"
+                                       id="transactionSearch"
+                                       placeholder="ค้นหาหนังสือ ชื่อสมาชิก อีเมล..."
+                                       aria-label="ค้นหาประวัติ">
+
+                            </div>
+
+                            <select id="transactionFilter"
+                                    aria-label="สถานะการยืมคืน">
+
+                                <option value="all">
+                                    ทุกสถานะ
+                                </option>
+
+                                <option value="borrowed">
+                                    กำลังยืม
+                                </option>
+
+                                <option value="overdue">
+                                    เกินกำหนดคืน
+                                </option>
+
+                                <option value="returned">
+                                    คืนตรงเวลา
+                                </option>
+
+                                <option value="returned_late">
+                                    คืนล่าช้า
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Date Filters -->
+
+                        <div class="transaction-date-filters">
+
+                            <div class="transaction-date-field">
+
+                                <label for="startDate">
+
+                                    วันที่ยืมเริ่มต้น
+
+                                </label>
+
+                                <input type="date"
+                                       id="startDate">
+
+                            </div>
+
+                            <div class="transaction-date-field">
+
+                                <label for="endDate">
+
+                                    วันที่ยืมสิ้นสุด
+
+                                </label>
+
+                                <input type="date"
+                                       id="endDate">
+
+                            </div>
+
+                            <button type="button"
+                                    id="resetFilter"
+                                    class="borrowed-reset">
+
+                                <i class="fa-solid fa-filter-circle-xmark"></i>
+                                ล้างตัวกรอง
+
+                            </button>
+
+                        </div>
+
+                        <!-- Transactions Table -->
+
+                        <div class="borrowed-table-wrapper">
+
+                            <table class="borrowed-table transaction-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>รหัสการยืม</th>
+                                        <th>รูปปก</th>
+                                        <th>ชื่อหนังสือ</th>
+                                        <th>สมาชิก</th>
+                                        <th>วันที่ยืม</th>
+                                        <th>กำหนดคืน</th>
+                                        <th>วันที่คืนจริง</th>
+                                        <th>สถานะ</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="transactionsBody">
+
+                                    <tr>
+
+                                        <td colspan="8">
+                                            กำลังโหลดข้อมูล...
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Pagination -->
+
+                        <div class="transaction-pagination">
+
+                            <button type="button"
+                                    id="prevPage">
+
+                                <i class="fa-solid fa-chevron-left"></i>
+                                ก่อนหน้า
+
+                            </button>
+
+                            <span id="pageInfo">
+                                หน้า 1 / 1
+                            </span>
+
+                            <button type="button"
+                                    id="nextPage">
+
+                                ถัดไป
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <footer class="borrowed-footer">
+
+                © 2026 SEVENBOOK | ระบบจัดการหนังสือ
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script type="module"
+            src="../js/admin-transactions.js"></script>
+
+</body>
+
+</html>

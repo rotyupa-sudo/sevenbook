@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>บัญชีของฉัน | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="profile">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ MY LITTLE LIBRARY ✦
+            </span>
+
+            <h1>บัญชีของฉัน</h1>
+
+            <p>
+                พื้นที่ส่วนตัวของนักอ่านตัวน้อย
+            </p>
+
+        </section>
+
+        <section class="container member-section">
+
+            <div id="memberMessage"
+                 class="auth-message"
+                 role="status"
+                 hidden></div>
+
+            <div class="profile-layout">
+
+                <!-- เมนูด้านซ้าย -->
+
+                <aside class="profile-sidebar">
+
+                    <!-- ไอคอนโปรไฟล์สมาชิก -->
+
+                    <div class="profile-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <h2 id="sidebarName">
+                        นักอ่าน SEVENBOOK
+                    </h2>
+
+                    <p id="sidebarUsername">
+                        @member
+                    </p>
+
+                    <div class="profile-decoration">
+                        ✦ ✿ ✦
+                    </div>
+
+                    <nav class="profile-menu">
+
+                        <a href="profile.html"
+                           class="active">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            ข้อมูลส่วนตัว
+
+                        </a>
+
+                        <a href="return.html">
+
+                            <i class="fa-solid fa-book"></i>
+
+                            หนังสือที่กำลังยืม
+
+                        </a>
+
+                        <a href="history.html">
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                            ประวัติการยืม–คืน
+
+                        </a>
+
+                        <a href="books.html">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            เลือกหนังสือ
+
+                        </a>
+
+                        <button type="button"
+                                id="logoutBtn">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            ออกจากระบบ
+
+                        </button>
+
+                    </nav>
+
+                </aside>
+
+                <!-- เนื้อหาด้านขวา -->
+
+                <div class="profile-main">
+
+                    <div class="profile-welcome">
+
+                        <div>
+
+                            <span>✦ WELCOME BACK ✦</span>
+
+                            <h2 id="welcomeName">
+                                สวัสดี นักอ่านตัวน้อย
+                            </h2>
+
+                            <p>
+                                วันนี้อยากอ่านนิทานเรื่องอะไรดี?
+                            </p>
+
+                        </div>
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                    </div>
+
+                    <!-- ข้อมูลส่วนตัว -->
+
+                    <div class="profile-card">
+
+                        <div class="profile-card-heading">
+
+                            <span>PERSONAL INFORMATION</span>
+
+                            <h2>ข้อมูลส่วนตัว</h2>
+
+                        </div>
+
+                        <div class="profile-fields">
+
+                            <div class="profile-field">
+
+                                <label>ชื่อ-นามสกุล</label>
+
+                                <div id="profileName"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                            <div class="profile-field">
+
+                                <label>อีเมล</label>
+
+                                <div id="profileEmail"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                            <div class="profile-field">
+
+                                <label>ชื่อผู้ใช้</label>
+
+                                <div id="profileUsername"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                            <div class="profile-field">
+
+                                <label>ประเภทสมาชิก</label>
+
+                                <div id="profileRole"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                            <div class="profile-field">
+
+                                <label>วันที่สมัครสมาชิก</label>
+
+                                <div id="profileCreated"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                            <div class="profile-field">
+
+                                <label>สถานะบัญชี</label>
+
+                                <div id="profileStatus"
+                                     class="profile-value">
+                                    -
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- สถิติสมาชิก -->
+
+                    <div class="member-stats profile-stats">
+
+                        <div class="member-stat">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                            <h2 id="profileTotal">0</h2>
+
+                            <p>เคยยืมทั้งหมด</p>
+
+                        </div>
+
+                        <div class="member-stat">
+
+                            <i class="fa-solid fa-book"></i>
+
+                            <h2 id="profileActive">0</h2>
+
+                            <p>กำลังยืม</p>
+
+                        </div>
+
+                        <div class="member-stat">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <h2 id="profileReturned">0</h2>
+
+                            <p>คืนแล้ว</p>
+
+                        </div>
+
+                        <div class="member-stat member-stat-orange">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <h2 id="profileOverdue">0</h2>
+
+                            <p>เกินกำหนด</p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- หนังสือที่กำลังยืม -->
+
+                    <div class="profile-card">
+
+                        <div class="profile-card-heading">
+
+                            <span>MY BORROWED BOOKS</span>
+
+                            <h2>หนังสือที่กำลังยืม</h2>
+
+                        </div>
+
+                        <div id="profileBooks">
+
+                            <p>กำลังโหลดข้อมูล...</p>
+
+                        </div>
+
+                        <div class="profile-card-footer">
+
+                            <a href="history.html"
+                               class="btn btn-blue">
+
+                                ดูประวัติทั้งหมด
+
+                            </a>
+
+                            <a href="return.html"
+                               class="btn btn-primary">
+
+                                ไปหน้าคืนหนังสือ
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module"
+            src="js/member.js"></script>
+
+</body>
+
+</html>

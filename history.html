@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ประวัติการยืม-คืน | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="history">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <!-- Page Banner -->
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ HISTORY YOUR BOOKS ✦
+            </span>
+
+            <h1>ประวัติการยืม–คืน</h1>
+
+        </section>
+
+        <section class="container member-section">
+
+            <!-- แถบค้นหาและตัวกรอง -->
+
+            <div class="history-toolbar">
+
+                <!-- ช่องค้นหา -->
+
+                <div class="history-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                           id="historySearch"
+                           placeholder="ค้นหาชื่อหนังสือ..."
+                           aria-label="ค้นหาชื่อหนังสือ">
+
+                </div>
+
+                <!-- Dropdown สถานะ -->
+
+                <div class="history-select">
+
+                    <select id="historyStatusFilter"
+                            aria-label="สถานะการยืม">
+
+                        <option value="all">
+                            ทุกสถานะ
+                        </option>
+
+                        <option value="active">
+                            กำลังยืม
+                        </option>
+
+                        <option value="returned">
+                            คืนแล้ว
+                        </option>
+
+                        <option value="overdue">
+                            เกินกำหนด
+                        </option>
+
+                    </select>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+                <!-- ปุ่มล้างตัวกรอง -->
+
+                <button type="button"
+                        id="resetHistoryFilter"
+                        class="btn btn-yellow">
+
+                    ล้างตัวกรอง
+
+                </button>
+
+                <!-- ตัวกรองเดิมสำหรับ JavaScript -->
+
+                <div class="history-filters" hidden>
+
+                    <button type="button"
+                            class="history-filter active"
+                            data-filter="all">
+                        ทั้งหมด
+                    </button>
+
+                    <button type="button"
+                            class="history-filter"
+                            data-filter="active">
+                        กำลังยืม
+                    </button>
+
+                    <button type="button"
+                            class="history-filter"
+                            data-filter="returned">
+                        คืนแล้ว
+                    </button>
+
+                    <button type="button"
+                            class="history-filter"
+                            data-filter="overdue">
+                        เกินกำหนด
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ข้อความแจ้งเตือน -->
+
+            <div id="memberMessage"
+                 class="auth-message"
+                 role="status"
+                 hidden>
+            </div>
+
+            <!-- ตารางประวัติ -->
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>หนังสือ</th>
+
+                            <th>วันที่ยืม</th>
+
+                            <th>กำหนดคืน</th>
+
+                            <th>วันที่คืนจริง</th>
+
+                            <th>สถานะการยืม</th>
+
+                            <th>สถานะการคืน</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                        <tr>
+
+                            <td colspan="6">
+                                กำลังโหลดข้อมูล...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ส่วนล่างของตาราง -->
+
+            <div class="history-bottom">
+
+                <p id="historyResult"></p>
+
+                <a href="books.html"
+                   class="btn btn-primary">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    เลือกหนังสือเพิ่มเติม
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module" src="js/member.js"></script>
+
+    <!-- เชื่อม Dropdown กับตัวกรองเดิม -->
+
+    <script>
+
+        const historyStatusFilter =
+            document.getElementById("historyStatusFilter");
+
+        const resetHistoryFilter =
+            document.getElementById("resetHistoryFilter");
+
+        const historySearch =
+            document.getElementById("historySearch");
+
+        historyStatusFilter.addEventListener("change", function () {
+
+            const filterButton = document.querySelector(
+                `.history-filter[data-filter="${this.value}"]`
+            );
+
+            filterButton?.click();
+
+        });
+
+        resetHistoryFilter.addEventListener("click", function () {
+
+            historySearch.value = "";
+
+            historyStatusFilter.value = "all";
+
+            historySearch.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            document.querySelector(
+                '.history-filter[data-filter="all"]'
+            )?.click();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

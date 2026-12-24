@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>สมัครสมาชิก | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="register">
+
+    <div id="siteHeader"></div>
+
+    <main class="auth-section">
+
+        <div class="container auth-container">
+
+            <!-- ฝั่งซ้าย -->
+
+            <div class="auth-illustration">
+
+                <span class="auth-eyebrow">
+                    ✦ READ • DREAM • DISCOVER
+                </span>
+
+                <h1>
+                    เปิดประตูสู่<br>
+                    โลกแห่งนิทาน
+                </h1>
+
+                <p>
+                    เริ่มต้นการผจญภัยครั้งใหม่
+                    กับหนังสือเล่มโปรดของคุณ
+                </p>
+
+                <img src="images/auth-banner.svg"
+                     alt="ภาพประกอบหนังสือนิทาน">
+
+                <div class="auth-decoration">
+                    ✦ ✿ ✦
+                </div>
+
+                <p class="auth-quote">
+                    ทุกเรื่องราว เริ่มต้นจากการอ่าน
+                </p>
+
+            </div>
+
+            <!-- ฝั่งขวา -->
+
+            <div class="auth-form-panel">
+
+                <div class="auth-tabs">
+
+                    <a href="register.html"
+                       class="active">
+                        สมัครสมาชิก
+                    </a>
+
+                    <a href="login.html"
+                       data-auth-link>
+                        เข้าสู่ระบบ
+                    </a>
+
+                </div>
+
+                <div class="auth-heading">
+
+                    <span>JOIN SEVENBOOK</span>
+
+                    <h2>สร้างบัญชีสมาชิก</h2>
+
+                    <p>
+                        สมัครสมาชิกเพื่อเริ่มต้น
+                        ยืมหนังสือนิทาน
+                    </p>
+
+                </div>
+
+                <div id="authMessage"
+                     class="auth-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden></div>
+
+                <form id="registerForm">
+
+                    <!-- ชื่อ-นามสกุล -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            ชื่อ-นามสกุล *
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="กรอกชื่อ-นามสกุล"
+                                autocomplete="name"
+                                maxlength="100"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ชื่อผู้ใช้ -->
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            ชื่อผู้ใช้ (ไม่บังคับ)
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-at"></i>
+
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Username"
+                                autocomplete="username"
+                                maxlength="30">
+
+                        </div>
+
+                    </div>
+
+                    <!-- อีเมล -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            อีเมล *
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="example@email.com"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- รหัสผ่าน -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            รหัสผ่าน *
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="อย่างน้อย 8 ตัวอักษร"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required>
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="แสดงรหัสผ่าน">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <small class="form-hint">
+                            แนะนำให้ใช้ตัวอักษร
+                            ตัวเลข และอักขระพิเศษ
+                        </small>
+
+                    </div>
+
+                    <!-- ยืนยันรหัสผ่าน -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            ยืนยันรหัสผ่าน *
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="กรอกรหัสผ่านอีกครั้ง"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required>
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                                aria-label="แสดงรหัสผ่าน">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ปุ่มสมัครสมาชิก -->
+
+                    <button type="submit"
+                            id="registerBtn"
+                            class="btn btn-primary auth-submit">
+
+                        สมัครสมาชิก
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    มีบัญชีอยู่แล้ว?
+
+                    <a href="login.html"
+                       data-auth-link>
+                        เข้าสู่ระบบ
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module"
+            src="js/auth.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,677 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --cream: #FAF8EB;
+    --royal-blue: #264DC6;
+    --yellow: #FFC41D;
+    --orange: #FF5500;
+    --sky-blue: #A2DAF9;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--cream);
+    color: var(--royal-blue);
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+/* ปุ่มส่วนกลาง */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: white;
+}
+
+.btn-yellow {
+    background: var(--yellow);
+    color: var(--royal-blue);
+}
+
+.btn-blue {
+    background: var(--royal-blue);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+.btn i {
+    margin-left: 10px;
+}
+
+.btn-disabled,
+button:disabled {
+    background: #d9d9d9;
+    color: #777;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Header */
+
+.top-bar {
+    background: var(--yellow);
+    color: var(--royal-blue);
+    text-align: center;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.header {
+    background: var(--royal-blue);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo img {
+    width: 220px;
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-menu a {
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--yellow);
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Page Banner */
+
+.eyebrow {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.page-banner {
+    background: var(--sky-blue);
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.page-banner p {
+    font-size: 17px;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.breadcrumb a:hover {
+    color: var(--orange);
+}
+
+/* Section */
+
+.section {
+    padding-top: 75px;
+    padding-bottom: 30px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading p {
+    color: var(--orange);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* การ์ดหนังสือ */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #e4e1d6;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #264dc615;
+}
+
+.book-cover {
+    background: #f0eee3;
+    padding: 18px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.book-cover img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    display: block;
+}
+
+.cover-fallback {
+    aspect-ratio: 3 / 4;
+    background: var(--sky-blue);
+    border-radius: 5px;
+    font-size: 60px;
+    text-align: center;
+    align-content: center;
+}
+
+.book-info {
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.book-category {
+    font-size: 12px;
+    color: var(--orange);
+}
+
+.book-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 6px 0;
+}
+
+.book-author {
+    font-size: 13px;
+    color: #777;
+}
+
+.book-quantity {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.book-status {
+    display: inline-block;
+    width: fit-content;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.status-available {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.status-unavailable {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.book-info .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ข้อความแจ้งเตือน */
+
+.auth-message {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.auth-message.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.auth-message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.auth-message.info {
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+}
+
+.loading-message,
+.empty-message,
+.error-message {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.empty-message i,
+.error-message i {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.error-message {
+    color: #b91c1c;
+}
+
+/* Footer */
+
+.footer {
+    background: var(--royal-blue);
+    color: white;
+    padding-top: 45px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+.footer-logo {
+    width: 220px;
+}
+
+.footer h3 {
+    color: var(--yellow);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.footer a:hover {
+    color: var(--yellow);
+}
+
+.copyright {
+    border-top: 1px solid #ffffff35;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .nav-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-menu a {
+        font-size: 14px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .book-card {
+        padding: 12px;
+    }
+
+    .book-cover {
+        padding: 10px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .header {
+        position: static;
+    }
+}
+
+@media (max-width: 650px) {
+    .page-banner {
+        padding: 35px 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ==================================
+   BOOK CATEGORY LABEL
+================================== */
+
+.book-card {
+    position: relative;
+}
+
+/* ย้ายประเภทนิทานไปมุมซ้ายบนของรูป */
+
+.book-card .book-category {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 2;
+
+    display: inline-block;
+    width: fit-content;
+
+    padding: 5px 12px;
+    margin: 0;
+
+    background:  var(--orange);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    border-radius: 6px;
+}
+
+/* ระยะห่างชื่อหนังสือ */
+
+.book-card h3 {
+    margin-top: 12px;
+}
+
+/* จำนวนหนังสือว่างมุมขวาล่างของรูป */
+
+.book-card {
+    position: relative;
+}
+
+.book-card .book-cover {
+    position: relative;
+}
+
+/* จำนวนหนังสือว่าง มุมขวาล่าง */
+
+.book-card .book-cover .book-available {
+    position: absolute;
+
+    top: auto;
+    left: auto;
+    bottom: 10px;
+    right: 10px;
+
+    z-index: 5;
+
+    display: inline-block;
+    background: #ffffff;
+    color: var(--royal-blue);
+
+    padding: 5px 10px;
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* แถบลิขสิทธิ์ด้านล่าง */
+
+.copyright {
+    background: var(--yellow);
+    color: var(--royal-blue);
+    border-top: none;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+}
+
+/* ระยะห่างระหว่างไอคอนกับชื่อผู้ใช้งาน */
+
+.nav-auth .btn {
+    gap: 10px;
+}
+
+.nav-auth .btn i {
+    margin: 0;
+}
+
+/* จัดตำแหน่งข้อมูลหนังสือ */
+
+.book-card .book-info {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    gap: 12px 8px;
+}
+
+/* ชื่อหนังสือด้านซ้าย */
+
+.book-card .book-info h3 {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 !important;
+}
+
+/* สถานะพร้อมให้ยืมด้านขวา */
+
+.book-card .book-info .book-status {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: end;
+    align-self: center;
+
+    margin: 0 !important;
+    padding: 5px 10px;
+
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 20px;
+}
+
+/* จำนวนหนังสือที่กำลังถูกยืม */
+
+.book-card .book-info .book-quantity {
+    display: block !important;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+}
+
+/* ปุ่มดูรายละเอียด */
+
+.book-card .book-info .btn {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    margin-top: auto;
+}
+
+/* รองรับกรณีมี book-title-row */
+
+.book-card .book-title-row {
+    display: contents !important;
+}
+
+/* ซ่อนชื่อผู้แต่งบนการ์ดหนังสือ */
+
+.book-card .book-author {
+    display: none !important;
+}
+
+/* ปุ่มกลับไปยังรายการหนังสือ */
+
+.back-to-books {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 14px 28px;
+    margin-bottom: 25px;
+
+    background: var(--orange);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    width: fit-content;
+    transition: 0.2s;
+}
+
+/* ระยะห่างไอคอน */
+
+.back-to-books i {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* เมื่อเอาเมาส์ชี้ */
+
+.back-to-books,
+.back-to-books:hover {
+    background: var(--yellow);
+    color: var(--royal-blue);
+}
+
+.back-to-books i {
+    margin: 0;
+}

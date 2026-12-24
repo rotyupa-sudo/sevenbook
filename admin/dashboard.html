@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SEVENBOOK</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="../css/admin.css?v=2">
+
+</head>
+
+<body data-admin-page="dashboard">
+
+    <div class="admin-layout">
+
+        <!-- เมนูด้านซ้าย -->
+
+        <aside class="admin-sidebar"
+               id="adminSidebar">
+
+            <a href="dashboard.html"
+               class="admin-logo">
+
+                <img src="../images/logo.svg"
+                     alt="SEVENBOOK">
+
+            </a>
+
+            <div class="admin-panel-label">
+
+                ADMIN PANEL
+
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html"
+                   class="active">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    ภาพรวมระบบ
+
+                </a>
+
+                <a href="members.html">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    จัดการสมาชิก
+
+                </a>
+
+                <a href="books.html">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    จัดการหนังสือ
+
+                </a>
+
+                <a href="borrowed.html">
+
+                    <i class="fa-solid fa-book-open-reader"></i>
+
+                    หนังสือที่ถูกยืม
+
+                </a>
+
+                <a href="transactions.html">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    ประวัติยืม–คืน
+
+                </a>
+
+                <div class="admin-nav-divider"></div>
+
+                <a href="../index.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    กลับหน้าเว็บไซต์
+
+                </a>
+
+                <button id="adminLogout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    ออกจากระบบ
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                SEVENBOOK © 2026
+
+            </div>
+
+        </aside>
+
+        <!-- เนื้อหาด้านขวา -->
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="menuToggle"
+                            class="menu-toggle"
+                            aria-label="เปิดหรือปิดเมนู"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1>Dashboard</h1>
+
+                        <p>ภาพรวมระบบจัดการหนังสือ</p>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-account">
+
+                    <div class="admin-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="adminName">
+
+                            Admin
+
+                        </strong>
+
+                        <span>ผู้ดูแลระบบ</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div id="adminMessage"
+                 class="admin-message"
+                 role="alert"
+                 hidden>
+
+            </div>
+
+            <div id="dashboardContent" hidden>
+
+                <!-- ข้อความต้อนรับ -->
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <span class="admin-eyebrow">
+
+                            SEVENBOOK MANAGEMENT
+
+                        </span>
+
+                        <h2>
+
+                            ยินดีต้อนรับ
+
+                            <span id="welcomeAdmin">
+                                ผู้ดูแลระบบ
+                            </span>!
+
+                        </h2>
+
+                        <p>
+
+                            จัดการระบบยืม–คืนหนังสือนิทาน
+                            ได้อย่างสะดวกและเป็นระบบ
+
+                        </p>
+
+                        <span id="dashboardDate"></span>
+
+                    </div>
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                </section>
+
+                <!-- สถิติหลัก -->
+
+                <section class="admin-stats">
+
+                    <article class="stat-card stat-sky">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <p>หนังสือทั้งหมด</p>
+
+                        <h2 id="totalBooks">0</h2>
+
+                        <span>จำนวนชื่อเรื่อง</span>
+
+                    </article>
+
+                    <article class="stat-card stat-yellow">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <p>สมาชิกทั้งหมด</p>
+
+                        <h2 id="totalMembers">0</h2>
+
+                        <span>สมาชิกในระบบ</span>
+
+                    </article>
+
+                    <article class="stat-card stat-orange">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                        <p>กำลังถูกยืม</p>
+
+                        <h2 id="activeLoans">0</h2>
+
+                        <span>รายการที่ยังไม่คืน</span>
+
+                    </article>
+
+                    <article class="stat-card stat-blue">
+
+                        <i class="fa-solid fa-book-bookmark"></i>
+
+                        <p>พร้อมให้ยืม</p>
+
+                        <h2 id="availableBooks">0</h2>
+
+                        <span>จำนวนเล่มคงเหลือ</span>
+
+                    </article>
+
+                </section>
+
+                <!-- สถิติเพิ่มเติม -->
+
+                <section class="admin-secondary-stats">
+
+                    <div class="small-stat">
+
+                        <div class="small-stat-icon blue-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>จำนวนหนังสือทุกเล่ม</p>
+
+                            <h3 id="totalCopies">0</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="small-stat">
+
+                        <div class="small-stat-icon red-icon">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>เกินกำหนดคืน</p>
+
+                            <h3 id="overdueLoans">0</h3>
+
+                        </div>
+
+                    </div>
+
+                    <div class="small-stat">
+
+                        <div class="small-stat-icon green-icon">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>คืนหนังสือแล้ว</p>
+
+                            <h3 id="returnedLoans">0</h3>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- กราฟ -->
+
+                <section class="admin-card">
+
+                    <div class="admin-card-heading">
+
+                        <div>
+
+                            <h2>สถิติการยืม–คืนหนังสือ</h2>
+
+                            <p>ย้อนหลัง 7 วันล่าสุด</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="loanChart"></canvas>
+
+                    </div>
+
+                </section>
+
+                <!-- ตารางรายการล่าสุด -->
+
+                <section class="admin-card">
+
+                    <div class="admin-card-heading">
+
+                        <div>
+
+                            <h2>รายการยืม–คืนล่าสุด</h2>
+
+                            <p>แสดงรายการยืมล่าสุด 10 รายการ</p>
+
+                        </div>
+
+                        <a href="transactions.html"
+                           class="admin-btn">
+
+                            ดูทั้งหมด
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ลำดับ</th>
+
+                                    <th>ชื่อหนังสือ</th>
+
+                                    <th>ชื่อสมาชิก</th>
+
+                                    <th>วันที่ยืม</th>
+
+                                    <th>กำหนดคืน</th>
+
+                                    <th>วันที่คืนจริง</th>
+
+                                    <th>สถานะ</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recentLoansBody">
+
+                                <tr>
+
+                                    <td colspan="7">
+
+                                        กำลังโหลดข้อมูล...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="admin-footer">
+
+                    © 2026 SEVENBOOK |
+                    ระบบจัดการยืม–คืนหนังสือ
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <script type="module"
+            src="../js/admin.js">
+
+    </script>
+
+</body>
+
+</html>

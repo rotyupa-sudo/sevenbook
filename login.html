@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>เข้าสู่ระบบ | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="login">
+
+    <div id="siteHeader"></div>
+
+    <main class="auth-section">
+
+        <div class="container auth-container">
+
+            <!-- ฝั่งซ้าย -->
+
+            <div class="auth-illustration">
+
+                <span class="auth-eyebrow">
+                    ✦ WELCOME BACK ✦
+                </span>
+
+                <h1>
+                    ยินดีต้อนรับ<br>
+                    นักอ่านตัวน้อย
+                </h1>
+
+                <p>
+                    กลับมาค้นพบเรื่องราวใหม่ ๆ<br>
+                    และหนังสือเล่มโปรดไปด้วยกัน
+                </p>
+
+                <img src="images/auth-banner.svg"
+                     alt="ภาพประกอบหนังสือนิทาน">
+
+                <div class="auth-decoration">
+                    ✦ ✿ ✦
+                </div>
+
+                <p class="auth-quote">
+                    ความสุขเริ่มต้นจากหนังสือหนึ่งเล่ม
+                </p>
+
+            </div>
+
+            <!-- ฝั่งขวา -->
+
+            <div class="auth-form-panel">
+
+                <div class="auth-tabs">
+
+                    <a href="register.html"
+                       data-auth-link>
+                        สมัครสมาชิก
+                    </a>
+
+                    <a href="login.html"
+                       class="active">
+                        เข้าสู่ระบบ
+                    </a>
+
+                </div>
+
+                <div class="auth-heading">
+
+                    <span>WELCOME TO SEVENBOOK</span>
+
+                    <h2>เข้าสู่ระบบ</h2>
+
+                    <p>
+                        เข้าสู่ระบบเพื่อยืม-คืนหนังสือ
+                        และจัดการบัญชีของคุณ
+                    </p>
+
+                </div>
+
+                <!-- ข้อความแจ้งเตือน -->
+
+                <div id="authMessage"
+                     class="auth-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden></div>
+
+                <!-- แบบฟอร์มเข้าสู่ระบบ -->
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            อีเมล
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            รหัสผ่าน
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   placeholder="กรอกรหัสผ่าน"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="password"
+                                    aria-label="แสดงรหัสผ่าน">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            id="loginBtn"
+                            class="btn btn-primary auth-submit">
+
+                        เข้าสู่ระบบ
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+
+                    ยังไม่มีบัญชี?
+
+                    <a href="register.html"
+                       data-auth-link>
+                        สมัครสมาชิก
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module"
+            src="js/auth.js"></script>
+
+</body>
+
+</html>

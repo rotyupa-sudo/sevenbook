@@ -1,0 +1,726 @@
+/* ==================================
+   HISTORY TABLE - จัดการหนังสือ
+================================== */
+
+.history-table-wrapper {
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: auto;
+}
+
+/* คอลัมน์จัดการ */
+
+.history-table th:last-child,
+.history-table td:last-child {
+    text-align: center;
+    min-width: 150px;
+}
+
+/* ปุ่มคืนหนังสือ */
+
+.history-return-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    background: var(--orange);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-return-btn i {
+    margin: 0;
+    font-size: 14px;
+}
+
+.history-return-btn:hover {
+    background: #e64c00;
+    transform: translateY(-2px);
+}
+
+.history-return-btn:disabled {
+    background: #dddddd;
+    color: #777777;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* รายการที่คืนแล้ว */
+
+.history-no-action {
+    color: #999999;
+    font-size: 16px;
+}
+
+/* สถานะกำลังยืมสีเขียว */
+
+.history-table .status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ==================================
+   HISTORY PAGE - SEVENBOOK
+================================== */
+
+body[data-page="history"] .page-banner {
+    padding: 55px 20px 95px;
+}
+
+/* พื้นที่เนื้อหา */
+
+body[data-page="history"] .member-section {
+    padding-top: 0;
+    padding-bottom: 60px;
+}
+
+/* ==================================
+   SEARCH TOOLBAR
+================================== */
+
+.history-toolbar {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 68px;
+
+    margin-top: -34px;
+    margin-bottom: 35px;
+    padding: 10px 12px 10px 25px;
+
+    background: #ffffff;
+    border: 1px solid var(--royal-blue);
+    border-radius: 50px;
+
+    box-shadow: 0 5px 15px #00000005;
+}
+
+/* ช่องค้นหา */
+
+.history-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+}
+
+.history-search i {
+    color: var(--royal-blue);
+    font-size: 18px;
+}
+
+.history-search input {
+    width: 100%;
+    padding: 12px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 15px;
+    color: var(--royal-blue);
+}
+
+.history-search input::placeholder {
+    color: #999999;
+}
+
+/* ตัวกรองสถานะ */
+
+.history-toolbar select {
+    width: 25%;
+    min-width: 150px;
+
+    padding: 12px 20px;
+
+    background: #ffffff;
+    color: var(--royal-blue);
+
+    border: none;
+    border-left: 1px solid #dddddd;
+    outline: none;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* ปุ่มล้างตัวกรอง */
+
+.history-toolbar .history-clear,
+.history-toolbar .clear-filter,
+.history-toolbar #clearHistoryFilter,
+.history-toolbar .btn-yellow {
+    background: var(--yellow);
+    color: var(--royal-blue);
+
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* ตัวกรองแบบปุ่มเดิม */
+
+.history-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    order: 2;
+}
+
+.history-filter {
+    background: #ffffff;
+    color: var(--royal-blue);
+
+    padding: 10px 18px;
+    border: 1px solid var(--royal-blue);
+    border-radius: 30px;
+
+    font-size: 14px;
+}
+
+.history-filter.active {
+    background: var(--royal-blue);
+    color: #ffffff;
+}
+
+/* ==================================
+   HISTORY TABLE
+================================== */
+
+.history-table-wrapper {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+    border-radius: 16px;
+
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: collapse;
+    table-layout: auto;
+
+    background: #ffffff;
+}
+
+/* หัวตาราง */
+
+.history-table thead {
+    background: var(--royal-blue);
+    color: #ffffff;
+}
+
+.history-table th {
+    padding: 23px 15px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* ข้อมูลในตาราง */
+
+.history-table td {
+    padding: 25px 15px;
+
+    font-size: 15px;
+    color: #444444;
+
+    vertical-align: middle;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+    background: #f8f8f8;
+}
+
+/* คอลัมน์หนังสือ */
+
+.history-table th:first-child {
+    width: 30%;
+}
+
+/* ==================================
+   BOOK INFORMATION
+================================== */
+
+.history-book {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* กำหนดขนาดรูปหนังสือ */
+
+.history-book img {
+    width: 75px !important;
+    height: 95px !important;
+
+    min-width: 75px;
+    max-width: 75px;
+
+    object-fit: contain;
+
+    background: var(--cream);
+    border-radius: 5px;
+
+    flex-shrink: 0;
+}
+
+.history-book h4 {
+    color: var(--royal-blue);
+
+    font-size: 17px;
+    font-weight: 500;
+
+    margin-bottom: 5px;
+}
+
+.history-book p {
+    font-size: 13px;
+    color: #888888;
+}
+
+/* ==================================
+   HISTORY STATUS
+================================== */
+
+.history-status {
+    display: inline-block;
+
+    padding: 7px 15px;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    white-space: nowrap;
+}
+
+/* กำลังยืม */
+
+.history-status.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* เกินกำหนด */
+
+.history-status.status-overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* คืนแล้ว */
+
+.history-status.status-returned {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* ยังไม่คืน */
+
+.history-status.status-pending {
+    background: transparent;
+    color: #555555;
+}
+
+/* ==================================
+   RETURN BUTTON
+================================== */
+
+.history-table th:nth-child(7),
+.history-table td:nth-child(7) {
+    text-align: center;
+    min-width: 145px;
+}
+
+.history-return-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    background: var(--orange);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.history-return-btn i {
+    margin: 0;
+}
+
+.history-return-btn:hover {
+    background: #e64c00;
+    transform: translateY(-2px);
+}
+
+.history-return-btn:disabled {
+    background: #dddddd;
+    color: #777777;
+
+    cursor: not-allowed;
+    transform: none;
+}
+
+.history-no-action {
+    color: #999999;
+}
+
+/* ==================================
+   EMPTY TABLE
+================================== */
+
+.history-table .history-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #888888;
+}
+
+.history-empty i {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+/* ==================================
+   BOTTOM SECTION
+================================== */
+
+.history-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#historyResult {
+    font-size: 15px;
+    color: var(--royal-blue);
+}
+
+.history-bottom .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 13px 28px;
+
+    font-size: 15px;
+    border-radius: 30px;
+}
+
+.history-bottom .btn i {
+    margin: 0;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 768px) {
+
+    .history-toolbar {
+        flex-wrap: wrap;
+        gap: 12px;
+
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .history-search {
+        flex-basis: 100%;
+    }
+
+    .history-toolbar select {
+        flex: 1;
+        border-left: none;
+    }
+
+    .history-filters {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .history-table th {
+        font-size: 14px;
+    }
+
+    .history-table td {
+        font-size: 13px;
+    }
+
+    .history-bottom {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+
+/* ======================================
+   HISTORY SEARCH BAR
+====================================== */
+
+/* พื้นหลังหัวข้อ */
+
+body[data-page="history"] .page-banner {
+    padding-bottom: 95px;
+}
+
+/* พื้นที่แสดงประวัติ */
+
+body[data-page="history"] .member-section {
+    padding-top: 0;
+}
+
+/* แถบค้นหาหลัก */
+
+body[data-page="history"] .history-toolbar {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 72px;
+
+    padding: 10px 12px 10px 24px;
+    margin: -36px auto 35px;
+
+    background: #ffffff;
+    border: 1px solid var(--royal-blue);
+    border-radius: 50px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* ช่องค้นหา */
+
+.history-toolbar .history-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex: 1;
+    min-width: 0;
+    width: auto;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* ไอคอนค้นหา */
+
+.history-toolbar .history-search i {
+    position: static;
+    transform: none;
+
+    font-size: 19px;
+    color: var(--royal-blue);
+}
+
+/* ช่องกรอกข้อความ */
+
+.history-toolbar .history-search input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    font-size: 15px;
+    color: var(--royal-blue);
+}
+
+.history-search input::placeholder {
+    color: #999999;
+}
+
+/* ตัวเลือกสถานะ */
+
+.history-select {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 24%;
+    min-width: 150px;
+
+    border-left: 1px solid #dddddd;
+}
+
+/* Dropdown */
+
+.history-select select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    padding: 14px 40px 14px 20px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--royal-blue);
+
+    cursor: pointer;
+}
+
+/* ลูกศร Dropdown */
+
+.history-select i {
+    position: absolute;
+    right: 18px;
+
+    font-size: 12px;
+    color: var(--royal-blue);
+
+    pointer-events: none;
+}
+
+/* ปุ่มล้างตัวกรอง */
+
+#resetHistoryFilter {
+    flex-shrink: 0;
+
+    padding: 12px 25px;
+
+    background: var(--yellow);
+    color: var(--royal-blue);
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+#resetHistoryFilter:hover {
+    background: #f5b900;
+}
+
+/* ซ่อนตัวกรองแบบปุ่มเดิม */
+
+.history-toolbar .history-filters {
+    display: none !important;
+}
+
+/* ระยะห่างไอคอนเลือกหนังสือเพิ่มเติม */
+
+.history-bottom .btn {
+    gap: 10px;
+}
+
+.history-bottom .btn i {
+    margin: 0;
+}
+
+/* ======================================
+   RESPONSIVE
+====================================== */
+
+@media (max-width: 600px) {
+
+    body[data-page="history"] .history-toolbar {
+        flex-wrap: wrap;
+
+        padding: 15px;
+        gap: 10px;
+
+        border-radius: 20px;
+    }
+
+    .history-toolbar .history-search {
+        flex: 1 1 100%;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .history-select {
+        flex: 1;
+        min-width: 0;
+
+        border-left: none;
+    }
+
+    .history-select select {
+        padding-left: 5px;
+    }
+
+    #resetHistoryFilter {
+        font-size: 13px;
+        padding: 10px 18px;
+    }
+
+}

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>หนังสือทั้งหมด | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/books.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="books">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <!-- Page Banner -->
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ OUR BOOK COLLECTION ✦
+            </span>
+
+            <h1>หนังสือนิทานทั้งหมด</h1>
+
+        </section>
+
+        <section class="container catalog-section">
+
+            <!-- Search and Filter -->
+
+            <div class="filter-panel">
+
+                <div class="filter-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                           id="searchInput"
+                           placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง..."
+                           aria-label="ค้นหาหนังสือ">
+
+                </div>
+
+                <select id="categoryFilter"
+                        aria-label="หมวดหมู่หนังสือ">
+
+                    <option value="all">
+                        ทุกหมวดหมู่
+                    </option>
+
+                    <option value="นิทานอีสป">
+                        นิทานอีสป
+                    </option>
+
+                    <option value="นิทานคลาสสิก">
+                        นิทานคลาสสิก
+                    </option>
+
+                    <option value="นิทานแฟนตาซี">
+                        นิทานแฟนตาซี
+                    </option>
+
+                </select>
+
+                <select id="statusFilter"
+                        aria-label="สถานะหนังสือ">
+
+                    <option value="all">
+                        ทุกสถานะ
+                    </option>
+
+                    <option value="available">
+                        พร้อมให้ยืม
+                    </option>
+
+                    <option value="unavailable">
+                        ถูกยืมหมด
+                    </option>
+
+                </select>
+
+                <button type="button"
+                        id="resetFilter"
+                        class="btn btn-yellow">
+
+                    ล้างตัวกรอง
+
+                </button>
+
+            </div>
+
+            <!-- Hidden Result Summary -->
+
+            <div class="catalog-summary"
+                 hidden
+                 style="display: none;">
+
+                <p id="resultCount"
+                   aria-live="polite"></p>
+
+                <select id="sortFilter"
+                        aria-label="เรียงลำดับหนังสือ">
+
+                    <option value="default">
+                        เรียงตามค่าเริ่มต้น
+                    </option>
+
+                    <option value="az">
+                        ชื่อหนังสือ ก-ฮ
+                    </option>
+
+                    <option value="available">
+                        จำนวนที่ว่างมากที่สุด
+                    </option>
+
+                    <option value="popular">
+                        กำลังถูกยืมมากที่สุด
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Book Grid -->
+
+            <div class="book-grid" id="bookList">
+
+                <p class="loading-message">
+                    กำลังโหลดหนังสือ...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module"
+            src="js/books.js"></script>
+
+</body>
+
+</html>

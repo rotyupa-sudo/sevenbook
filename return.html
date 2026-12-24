@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>คืนหนังสือ | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/return.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body data-page="return">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <!-- Page Banner -->
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ RETURN YOUR BOOKS ✦
+            </span>
+
+            <h1>คืนหนังสือนิทาน</h1>
+
+        </section>
+
+
+        <!-- แถบค้นหาและตัวกรอง -->
+
+        <section class="return-search-section">
+
+            <div class="return-search-box">
+
+                <!-- ช่องค้นหาหนังสือ -->
+
+                <div class="return-search-input">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="returnSearch"
+                        placeholder="ค้นหาชื่อหนังสือ..."
+                        aria-label="ค้นหาชื่อหนังสือ">
+
+                </div>
+
+
+                <!-- Dropdown สถานะ -->
+
+                <div class="return-search-filter">
+
+                    <select id="returnStatus"
+                            aria-label="เลือกสถานะ">
+
+                        <option value="all">
+                            ทุกสถานะ
+                        </option>
+
+                        <option value="normal">
+                            ยังไม่เกินกำหนด
+                        </option>
+
+                        <option value="overdue">
+                            เกินกำหนด
+                        </option>
+
+                    </select>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+
+                <!-- ปุ่มล้างตัวกรอง -->
+
+                <button
+                    type="button"
+                    id="clearReturnFilter"
+                    class="btn btn-yellow">
+
+                    ล้างตัวกรอง
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ส่วนตารางคืนหนังสือ -->
+
+        <section class="container loan-section">
+
+            <!-- เก็บตัวกรองเดิมไว้สำหรับ loans.js -->
+
+            <div class="return-toolbar" hidden>
+
+                <div class="return-filters">
+
+                    <button type="button"
+                            class="return-filter active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        ทั้งหมด
+                    </button>
+
+                    <button type="button"
+                            class="return-filter"
+                            data-filter="normal"
+                            aria-pressed="false">
+                        ยังไม่เกินกำหนด
+                    </button>
+
+                    <button type="button"
+                            class="return-filter"
+                            data-filter="overdue"
+                            aria-pressed="false">
+                        เกินกำหนด
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ข้อความแจ้งเตือน -->
+
+            <div id="loanMessage"
+                 class="auth-message"
+                 role="status"
+                 hidden>
+            </div>
+
+
+            <!-- ตารางหนังสือ -->
+
+            <div id="returnList">
+
+                <p class="loading-message">
+                    กำลังโหลดรายการหนังสือ...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <div id="siteFooter"></div>
+
+
+    <!-- ระบบยืมคืนหนังสือเดิม -->
+
+    <script type="module"
+            src="js/loans.js"></script>
+
+
+    <!-- เชื่อม Dropdown กับตัวกรองเดิม -->
+
+    <script>
+
+        const returnStatus =
+            document.getElementById("returnStatus");
+
+        const returnSearch =
+            document.getElementById("returnSearch");
+
+        const clearReturnFilter =
+            document.getElementById("clearReturnFilter");
+
+
+        // เมื่อเปลี่ยนสถานะ
+
+        returnStatus.addEventListener("change", () => {
+
+            const selectedFilter = returnStatus.value;
+
+            const filterButton = document.querySelector(
+                `.return-filter[data-filter="${selectedFilter}"]`
+            );
+
+            if (filterButton) {
+                filterButton.click();
+            }
+
+        });
+
+
+        // ล้างตัวกรองทั้งหมด
+
+        clearReturnFilter.addEventListener("click", () => {
+
+            returnSearch.value = "";
+
+            returnStatus.value = "all";
+
+            returnSearch.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            returnStatus.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
+
+        });
+
+    </script>
+
+</body>
+
+</html>

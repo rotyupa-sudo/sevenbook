@@ -1,0 +1,105 @@
+
+/* SEVENBOOK - LOAN COMMON */
+
+.loan-section {
+    padding-top: 45px;
+    padding-bottom: 70px;
+    min-height: 450px;
+}
+
+/* ปุ่มดำเนินการ */
+
+.loan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.loan-actions .btn {
+    flex: 1;
+    text-align: center;
+}
+
+/* สถานะหนังสือ */
+
+.loan-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.loan-normal {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.loan-overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* แสดงผลเมื่อทำรายการสำเร็จ */
+
+.loan-success {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 25px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.loan-success > i {
+    color: var(--royal-blue);
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.loan-success h2 {
+    color: var(--royal-blue);
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.loan-success p {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.loan-success .loan-actions {
+    justify-content: center;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .loan-section {
+        padding-top: 30px;
+        padding-bottom: 45px;
+    }
+
+    .loan-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .loan-success {
+        padding: 35px 20px;
+    }
+
+    .loan-success h2 {
+        font-size: 24px;
+    }
+
+}

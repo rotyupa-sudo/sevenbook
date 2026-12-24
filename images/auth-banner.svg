@@ -1,0 +1,68 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330">
+
+    <circle cx="200" cy="165" r="130" fill="#A2DAF9"></circle>
+
+    <g transform="rotate(-12 100 150)">
+
+        <rect x="35" y="65" width="115" height="155" rx="6" fill="#FF5500"></rect>
+
+        <rect x="47" y="75" width="93" height="135" rx="4" fill="#FFC41D"></rect>
+
+        <text x="94" y="101" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#264DC6">
+            FAIRY TALES
+        </text>
+
+        <path d="M63 166 L94 118 L125 166Z" fill="#264DC6"></path>
+
+        <rect x="84" y="163" width="20" height="26" fill="#FF5500"></rect>
+
+    </g>
+
+    <g transform="rotate(12 285 130)">
+
+        <rect x="240" y="42" width="110" height="145" rx="5" fill="#FFC41D"></rect>
+
+        <rect x="251" y="52" width="89" height="125" rx="3" fill="#FAF8EB"></rect>
+
+        <text x="295" y="76" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#264DC6">
+            STORY TIME
+        </text>
+
+        <circle cx="295" cy="117" r="25" fill="#A2DAF9"></circle>
+
+        <path d="M270 160 Q295 128 320 160" fill="#FF5500"></path>
+
+    </g>
+
+    <path d="M70 198 Q135 170 200 205
+             Q265 170 330 198
+             L330 273 Q265 245 200 285
+             Q135 245 70 273Z" fill="#FFC41D"></path>
+
+    <path d="M70 183 Q135 155 200 190
+             Q265 155 330 183
+             L330 258 Q265 230 200 270
+             Q135 230 70 258Z" fill="#FAF8EB" stroke="#264DC6" stroke-width="3"></path>
+
+    <path d="M200 190 V270
+             M90 200 Q135 182 180 207
+             M90 220 Q135 202 180 227
+             M220 207 Q265 182 310 200
+             M220 227 Q265 202 310 220" fill="none" stroke="#264DC6" stroke-width="3"></path>
+
+    <g font-family="Arial">
+
+        <text x="170" y="50" font-size="36" fill="#FFC41D">✦</text>
+
+        <text x="22" y="52" font-size="28" fill="#FFFFFF">✿</text>
+
+        <text x="343" y="220" font-size="36" fill="#FFFFFF">✦</text>
+
+        <text x="38" y="300" font-size="34" fill="#FF5500">✿</text>
+
+        <text x="285" y="312" font-size="28" fill="#FFC41D">✦</text>
+
+    </g>
+
+</svg>

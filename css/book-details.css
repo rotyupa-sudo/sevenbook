@@ -1,0 +1,762 @@
+/* SEVENBOOK - BOOK DETAILS */
+
+.detail-section {
+    padding-top: 35px;
+    padding-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.back-link:hover {
+    color: var(--orange);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+    gap: 55px;
+    background: white;
+    border: 1px solid #e4e1d6;
+    padding: 40px;
+    border-radius: 18px;
+}
+
+.detail-cover {
+    background: #f0eee3;
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+.detail-cover img {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    filter: drop-shadow(5px 8px 8px #00000020);
+}
+
+.detail-category {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--royal-blue);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.detail-info h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.detail-author {
+    color: #777;
+    font-size: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e4e1d6;
+}
+
+.detail-description {
+    margin: 25px 0;
+}
+
+.detail-description h3 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.detail-description p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.quantity-panel {
+    background: var(--sky-blue);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.quantity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.quantity-row strong {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.borrowed-number {
+    color: #c2410c;
+}
+
+.quantity-row + .quantity-row {
+    border-top: 1px solid #264dc620;
+}
+
+.detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-actions .btn {
+    width: 100%;
+    font-size: 18px;
+}
+
+.borrow-note {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+}
+
+.related-section {
+    padding-bottom: 75px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .detail-layout {
+        gap: 25px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .detail-cover {
+        padding: 20px;
+    }
+
+    .detail-cover img {
+        max-width: 260px;
+    }
+}
+
+/* ==================================
+   ป้ายประเภทนิทานมุมซ้ายบนของรูป
+================================== */
+
+.detail-cover {
+    position: relative;
+}
+
+.detail-cover .detail-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 5;
+
+    display: inline-block;
+    width: fit-content;
+
+    background: #c2410c;
+    color: #FFFFFF;
+
+    padding: 7px 14px;
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    border-radius: 6px;
+    border: none;
+}
+
+/* คืนค่าป้ายประเภทหนังสือ */
+
+.detail-info .detail-category {
+    position: static;
+    display: inline-block;
+
+    width: fit-content;
+
+    background: #FFC41D;
+    color: #264DC6;
+
+    padding: 8px 16px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    margin-bottom: 12px;
+}
+
+/* ชื่อหนังสือ */
+
+.detail-info h1 {
+    margin-top: 10px;
+}
+
+/* ระยะห่างระหว่างไอคอนกับข้อความ */
+.detail-section .btn i {
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+/* ซ่อนป้ายสถานะพร้อมให้ยืม */
+.detail-section .book-status,
+.detail-section .status-available {
+    display: none !important;
+}
+
+/* กำหนดตำแหน่งอ้างอิง */
+#bookDetails {
+    position: relative;
+}
+
+/* ย้ายป้ายประเภทนิทานไปมุมซ้ายบน */
+#bookDetails .detail-category {
+    position: absolute !important;
+    top: 55px;
+    left: 55px;
+    z-index: 5;
+
+    display: inline-block;
+    width: fit-content;
+
+    background: var(--orange);
+    color: #ffffff;
+
+    padding: 7px 15px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    margin: 0;
+}
+
+/* ==================================
+   BOOK STOCK - NEW DESIGN
+================================== */
+
+.detail-stock-box {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #E4E1D6;
+    border-radius: 14px;
+    padding: 15px;
+    margin: 25px 0 20px;
+}
+
+/* กล่องพร้อมให้ยืม */
+
+.stock-available {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #DCFCE7;
+    color: #166534;
+
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* ข้อความและไอคอน */
+
+.stock-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.stock-label i {
+    font-size: 24px;
+}
+
+/* จำนวนหนังสือพร้อมให้ยืม */
+
+.stock-available strong {
+    color: inherit;
+    font-size: 28px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* จำนวนหนังสือด้านล่าง */
+
+.stock-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 18px 10px 8px;
+
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* จำนวนหนังสือทั้งหมด */
+
+.stock-total {
+    color: #264DC6;
+}
+
+/* จำนวนหนังสือที่กำลังถูกยืม */
+
+.stock-borrowed {
+    color: #FF5500;
+}
+
+/* กรณีหนังสือถูกยืมหมด */
+
+.stock-available.stock-unavailable {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* ==================================
+   ปุ่มยืมหนังสือ
+================================== */
+
+.detail-actions {
+    margin-top: 15px;
+}
+
+.detail-actions #borrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    font-family: inherit;
+}
+
+.detail-actions #borrowBtn i {
+    margin: 0;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 480px) {
+
+    .detail-stock-box {
+        padding: 10px;
+    }
+
+    .stock-available {
+        padding: 15px;
+    }
+
+    .stock-label {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .stock-label i {
+        font-size: 20px;
+    }
+
+    .stock-available strong {
+        font-size: 23px;
+    }
+
+    .stock-summary {
+        font-size: 13px;
+        flex-wrap: wrap;
+        padding: 15px 5px 5px;
+    }
+
+}
+
+/* ==================================
+   BOOK STOCK - NEW DESIGN
+================================== */
+
+.detail-stock-box {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    border: 1px solid #E4E1D6;
+    border-radius: 14px;
+    padding: 15px;
+    margin: 25px 0 20px;
+}
+
+/* กล่องพร้อมให้ยืม */
+
+.stock-available {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: #DCFCE7;
+    color: #166534;
+
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* ข้อความและไอคอน */
+
+.stock-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.stock-label i {
+    font-size: 24px;
+}
+
+/* จำนวนหนังสือพร้อมให้ยืม */
+
+.stock-available strong {
+    color: inherit;
+    font-size: 28px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* จำนวนหนังสือด้านล่าง */
+
+.stock-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 18px 10px 8px;
+
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* จำนวนหนังสือทั้งหมด */
+
+.stock-total {
+    color: #264DC6;
+}
+
+/* จำนวนหนังสือที่กำลังถูกยืม */
+
+.stock-borrowed {
+    color: #FF5500;
+}
+
+/* กรณีหนังสือถูกยืมหมด */
+
+.stock-available.stock-unavailable {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* ==================================
+   ปุ่มยืมหนังสือ
+================================== */
+
+.detail-actions {
+    margin-top: 15px;
+}
+
+.detail-actions #borrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    font-family: inherit;
+}
+
+.detail-actions #borrowBtn i {
+    margin: 0;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 480px) {
+
+    .detail-stock-box {
+        padding: 10px;
+    }
+
+    .stock-available {
+        padding: 15px;
+    }
+
+    .stock-label {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .stock-label i {
+        font-size: 20px;
+    }
+
+    .stock-available strong {
+        font-size: 23px;
+    }
+
+    .stock-summary {
+        font-size: 13px;
+        flex-wrap: wrap;
+        padding: 15px 5px 5px;
+    }
+
+}
+/* ลบกรอบด้านนอกกล่องจำนวนหนังสือ */
+
+#bookDetails .detail-stock-box {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+/* จัดระยะข้อความด้านล่าง */
+
+#bookDetails .stock-summary {
+    padding: 15px 0 0;
+}
+
+/* ==================================
+   DETAIL COVER
+================================== */
+
+#bookDetails .detail-cover {
+    position: relative;
+}
+
+/* หมวดหมู่มุมซ้ายบน */
+
+#bookDetails .detail-cover .detail-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 5;
+
+    background: #FF5500;
+    color: #FFFFFF;
+
+    padding: 8px 14px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* จำนวนหนังสือมุมขวาล่าง */
+
+#bookDetails .detail-total-badge {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFFFFF;
+    color: #264DC6;
+
+    padding: 8px 14px;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+/* ==================================
+   STOCK BOX
+================================== */
+
+#bookDetails .detail-stock-box {
+    width: 100%;
+
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    padding: 0 !important;
+    border-radius: 0 !important;
+
+    margin: 25px 0 20px;
+}
+
+/* กล่องพร้อมให้ยืม */
+
+#bookDetails .stock-available {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    background: #DCFCE7;
+    color: #166534;
+
+    padding: 22px 20px;
+    border-radius: 10px;
+}
+
+/* ไอคอนและข้อความ */
+
+#bookDetails .stock-label {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 17px;
+    font-weight: 500;
+}
+
+#bookDetails .stock-label i {
+    font-size: 24px;
+}
+
+/* จำนวนพร้อมให้ยืม */
+
+#bookDetails .stock-available strong {
+    font-size: 28px;
+    font-weight: 600;
+    color: inherit;
+
+    white-space: nowrap;
+}
+
+/* กรณีหนังสือถูกยืมหมด */
+
+#bookDetails .stock-unavailable {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* ==================================
+   จำนวนกำลังถูกยืม
+================================== */
+
+#bookDetails .stock-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 100%;
+
+    padding: 15px 0 0;
+    margin: 0;
+
+    font-size: 16px;
+}
+
+#bookDetails .stock-borrowed {
+    color: #FF5500;
+}
+
+/* ==================================
+   ปุ่มยืมหนังสือ
+================================== */
+
+#bookDetails .detail-actions {
+    margin-top: 15px;
+}
+
+#bookDetails #borrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+#bookDetails #borrowBtn i {
+    margin: 0;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 480px) {
+
+    #bookDetails .detail-cover .detail-category {
+        top: 10px;
+        left: 10px;
+
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    #bookDetails .detail-total-badge {
+        bottom: 10px;
+        right: 10px;
+
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    #bookDetails .stock-available {
+        padding: 15px;
+    }
+
+    #bookDetails .stock-label {
+        font-size: 14px;
+    }
+
+    #bookDetails .stock-label i {
+        font-size: 20px;
+    }
+
+    #bookDetails .stock-available strong {
+        font-size: 23px;
+    }
+
+    #bookDetails .stock-summary {
+        font-size: 14px;
+    }
+}
+

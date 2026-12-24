@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>จัดการสมาชิก | SEVENBOOK</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="../css/admin.css?v=3">
+
+</head>
+
+<body data-admin-page="members">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar"
+               id="adminSidebar">
+
+            <a href="dashboard.html"
+               class="admin-logo">
+
+                <img src="../images/logo.svg"
+                     alt="SEVENBOOK">
+
+            </a>
+
+            <div class="admin-panel-label">
+
+                ADMIN PANEL
+
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    ภาพรวมระบบ
+
+                </a>
+
+                <a href="members.html"
+                   class="active">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    จัดการสมาชิก
+
+                </a>
+
+                <a href="books.html">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    จัดการหนังสือ
+
+                </a>
+
+                <a href="borrowed.html">
+
+                    <i class="fa-solid fa-book-open-reader"></i>
+
+                    หนังสือที่ถูกยืม
+
+                </a>
+
+                <a href="transactions.html">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                    ประวัติยืม–คืน
+
+                </a>
+
+                <div class="admin-nav-divider"></div>
+
+                <a href="../index.html">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    กลับหน้าเว็บไซต์
+
+                </a>
+
+                <button id="adminLogout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    ออกจากระบบ
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                SEVENBOOK © 2026
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="menuToggle"
+                            class="menu-toggle"
+                            aria-label="เปิดเมนู"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1>จัดการสมาชิก</h1>
+
+                        <p>
+                            ตรวจสอบและจัดการข้อมูลสมาชิก
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-account">
+
+                    <div class="admin-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="adminName">
+                            Admin
+                        </strong>
+
+                        <span>ผู้ดูแลระบบ</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div id="adminMessage"
+                 class="admin-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div id="membersContent" hidden>
+
+                <!-- Banner -->
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <span class="admin-eyebrow">
+
+                            MEMBER MANAGEMENT
+
+                        </span>
+
+                        <h2>ระบบจัดการสมาชิก</h2>
+
+                        <p>
+                            ดูแลบัญชีสมาชิกและตรวจสอบ
+                            ประวัติการยืม–คืนหนังสือ
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                </section>
+
+                <!-- Member Statistics -->
+
+                <section class="member-admin-stats">
+
+                    <article class="stat-card stat-sky">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <p>สมาชิกทั้งหมด</p>
+
+                        <h2 id="memberTotal">0</h2>
+
+                        <span>บัญชีสมาชิกในระบบ</span>
+
+                    </article>
+
+                    <article class="stat-card stat-yellow">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                        <p>เปิดใช้งาน</p>
+
+                        <h2 id="memberActive">0</h2>
+
+                        <span>บัญชีที่ใช้งานได้</span>
+
+                    </article>
+
+                    <article class="stat-card stat-orange">
+
+                        <i class="fa-solid fa-user-lock"></i>
+
+                        <p>ระงับบัญชี</p>
+
+                        <h2 id="memberSuspended">0</h2>
+
+                        <span>บัญชีที่ถูกระงับ</span>
+
+                    </article>
+
+                </section>
+
+                <!-- Member Table -->
+
+                <section class="admin-card">
+
+                    <div class="admin-card-heading">
+
+                        <div>
+
+                            <h2>รายชื่อสมาชิกทั้งหมด</h2>
+
+                            <p id="memberResult">
+                                พบสมาชิก 0 รายการ
+                            </p>
+
+                        </div>
+
+                        <button class="admin-btn"
+                                id="refreshMembers">
+
+                            <i class="fa-solid fa-rotate"></i>
+
+                            รีเฟรชข้อมูล
+
+                        </button>
+
+                    </div>
+
+                    <!-- Search and Filter -->
+
+                    <div class="admin-toolbar">
+
+                        <div class="admin-search">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search"
+                                   id="memberSearch"
+                                   placeholder="ค้นหาชื่อ อีเมล หรือชื่อผู้ใช้"
+                                   aria-label="ค้นหาสมาชิก">
+
+                        </div>
+
+                        <select id="memberFilter"
+                                class="admin-select"
+                                aria-label="กรองสถานะสมาชิก">
+
+                            <option value="all">
+                                ทุกสถานะ
+                            </option>
+
+                            <option value="active">
+                                เปิดใช้งาน
+                            </option>
+
+                            <option value="suspended">
+                                ระงับบัญชี
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ลำดับ</th>
+
+                                    <th>ชื่อสมาชิก</th>
+
+                                    <th>ชื่อผู้ใช้</th>
+
+                                    <th>อีเมล</th>
+
+                                    <th>กำลังยืม</th>
+
+                                    <th>สถานะ</th>
+
+                                    <th>จัดการ</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="membersBody">
+
+                                <tr>
+
+                                    <td colspan="7">
+                                        กำลังโหลดข้อมูล...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="admin-footer">
+
+                    © 2026 SEVENBOOK |
+                    ระบบจัดการสมาชิก
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Member Detail Modal -->
+
+    <dialog id="memberModal"
+            class="admin-modal"
+            aria-labelledby="memberModalTitle">
+
+        <div class="admin-modal-header">
+
+            <h2 id="memberModalTitle">
+                รายละเอียดสมาชิก
+            </h2>
+
+            <button id="closeMemberModal"
+                    class="modal-close"
+                    aria-label="ปิดหน้าต่าง">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div id="memberModalContent"
+             class="admin-modal-content">
+
+        </div>
+
+    </dialog>
+
+    <script type="module"
+            src="../js/admin-members.js">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>จัดการหนังสือ | SEVENBOOK</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="../css/admin.css?v=5">
+
+</head>
+
+<body data-admin-page="books">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar"
+               id="adminSidebar">
+
+            <a href="dashboard.html"
+               class="admin-logo">
+
+                <img src="../images/logo.svg"
+                     alt="SEVENBOOK">
+
+            </a>
+
+            <div class="admin-panel-label">
+                ADMIN PANEL
+            </div>
+
+            <nav class="admin-nav">
+
+                <a href="dashboard.html">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+                    ภาพรวมระบบ
+
+                </a>
+
+                <a href="members.html">
+
+                    <i class="fa-solid fa-users"></i>
+                    จัดการสมาชิก
+
+                </a>
+
+                <a href="books.html"
+                   class="active">
+
+                    <i class="fa-solid fa-book"></i>
+                    จัดการหนังสือ
+
+                </a>
+
+                <a href="borrowed.html">
+
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    หนังสือที่ถูกยืม
+
+                </a>
+
+                <a href="transactions.html">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    ประวัติยืม–คืน
+
+                </a>
+
+                <div class="admin-nav-divider"></div>
+
+                <a href="../index.html">
+
+                    <i class="fa-solid fa-house"></i>
+                    กลับหน้าเว็บไซต์
+
+                </a>
+
+                <button id="adminLogout">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    ออกจากระบบ
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                SEVENBOOK © 2026
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button id="menuToggle"
+                            class="menu-toggle"
+                            aria-label="เปิดเมนู"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h1>จัดการหนังสือ</h1>
+
+                        <p>
+                            เพิ่ม แก้ไข และจัดการหนังสือ
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-account">
+
+                    <div class="admin-avatar">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="adminName">
+                            Admin
+                        </strong>
+
+                        <span>ผู้ดูแลระบบ</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div id="adminMessage"
+                 class="admin-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div id="booksContent" hidden>
+
+                <!-- Welcome Banner -->
+
+                <section class="admin-welcome">
+
+                    <div>
+
+                        <span class="admin-eyebrow">
+                            BOOK MANAGEMENT
+                        </span>
+
+                        <h2>ระบบจัดการหนังสือนิทาน</h2>
+
+                        <p>
+                            จัดการข้อมูลหนังสือและตรวจสอบ
+                            จำนวนหนังสือคงเหลือในระบบ
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                    </div>
+
+                </section>
+
+                <!-- Statistics -->
+
+                <section class="admin-stats">
+
+                    <article class="stat-card stat-sky">
+
+                        <i class="fa-solid fa-book"></i>
+
+                        <p>หนังสือทั้งหมด</p>
+
+                        <h2 id="totalTitles">0</h2>
+
+                        <span>จำนวนเรื่อง</span>
+
+                    </article>
+
+                    <article class="stat-card stat-yellow">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <p>จำนวนหนังสือทุกเล่ม</p>
+
+                        <h2 id="totalCopies">0</h2>
+
+                        <span>จำนวนเล่มทั้งหมด</span>
+
+                    </article>
+
+                    <article class="stat-card stat-orange">
+
+                        <i class="fa-solid fa-book-open-reader"></i>
+
+                        <p>กำลังถูกยืม</p>
+
+                        <h2 id="borrowedCopies">0</h2>
+
+                        <span>หนังสือที่ยังไม่ได้คืน</span>
+
+                    </article>
+
+                    <article class="stat-card stat-blue">
+
+                        <i class="fa-solid fa-book-bookmark"></i>
+
+                        <p>พร้อมให้ยืม</p>
+
+                        <h2 id="availableCopies">0</h2>
+
+                        <span>หนังสือคงเหลือ</span>
+
+                    </article>
+
+                </section>
+
+                <!-- Book List -->
+
+                <section class="admin-card">
+
+                    <div class="admin-card-heading">
+
+                        <div>
+
+                            <h2>รายการหนังสือทั้งหมด</h2>
+
+                            <p id="bookResult">
+                                พบหนังสือ 0 รายการ
+                            </p>
+
+                        </div>
+
+                        <button id="addBookBtn"
+                                class="admin-btn">
+
+                            <i class="fa-solid fa-plus"></i>
+                            เพิ่มหนังสือ
+
+                        </button>
+
+                    </div>
+
+                    <!-- Search -->
+
+                    <div class="admin-toolbar">
+
+                        <div class="admin-search">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search"
+                                   id="bookSearch"
+                                   placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง..."
+                                   aria-label="ค้นหาหนังสือ">
+
+                        </div>
+
+                        <select id="bookFilter"
+                                class="admin-select"
+                                aria-label="กรองสถานะหนังสือ">
+
+                            <option value="all">
+                                ทุกสถานะ
+                            </option>
+
+                            <option value="available">
+                                พร้อมให้ยืม
+                            </option>
+
+                            <option value="unavailable">
+                                ไม่พร้อมให้ยืม
+                            </option>
+
+                            <option value="borrowed">
+                                มีหนังสือถูกยืม
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Book Table -->
+
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-table admin-book-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>รหัสหนังสือ</th>
+                                    <th>รูปปก</th>
+                                    <th>ชื่อหนังสือ</th>
+                                    <th>หมวดหมู่</th>
+                                    <th>ทั้งหมด</th>
+                                    <th>ถูกยืม</th>
+                                    <th>คงเหลือ</th>
+                                    <th>สถานะ</th>
+                                    <th>จัดการ</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="booksBody">
+
+                                <tr>
+
+                                    <td colspan="9">
+                                        กำลังโหลดข้อมูล...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="admin-footer">
+
+                    © 2026 SEVENBOOK |
+                    ระบบจัดการหนังสือ
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Add / Edit Book Modal -->
+
+    <dialog id="bookModal"
+            class="admin-modal book-modal"
+            aria-labelledby="bookModalTitle">
+
+        <div class="admin-modal-header">
+
+            <h2 id="bookModalTitle">
+                เพิ่มหนังสือใหม่
+            </h2>
+
+            <button id="closeBookModal"
+                    class="modal-close"
+                    aria-label="ปิดหน้าต่าง">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="admin-modal-content">
+
+            <div id="bookFormMessage"
+                 class="admin-message error"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="book-form-layout">
+
+                    <!-- Cover Preview -->
+
+                    <div class="book-cover-section">
+                        <div class="book-cover-preview">
+                            <img id="coverPreview" src="../images/placeholder.svg" alt="ตัวอย่างรูปปกหนังสือ">
+                        </div>
+                        <input type="hidden" id="bookCover">
+                        <div class="admin-form-group">
+                            <label for="bookCoverFile">รูปปกหนังสือ</label>
+                            <div class="cover-upload-box">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                <h4>อัปโหลดรูปปกหนังสือ</h4>
+                                <p>เลือกรูปภาพจากคอมพิวเตอร์</p>
+                                <input type="file" id="bookCoverFile" accept="image/jpeg,image/png,image/webp" aria-label="เลือกไฟล์รูปปกหนังสือ">
+                                <span id="coverFileName" aria-live="polite">ยังไม่ได้เลือกไฟล์</span>
+                                <small>รองรับ JPG, PNG และ WEBP</small>
+                                <small>ขนาดไฟล์ไม่เกิน 5 MB</small>
+                            </div>
+                            <button type="button" id="removeCoverBtn" class="remove-cover-btn">
+                                <i class="fa-solid fa-trash"></i> นำรูปปกออก
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Book Information -->
+
+                    <div class="book-form-fields">
+
+                        <div class="admin-form-group">
+
+                            <label for="bookTitle">
+                                ชื่อหนังสือ *
+                            </label>
+
+                            <input type="text"
+                                   id="bookTitle"
+                                   required
+                                   maxlength="200"
+                                   placeholder="ระบุชื่อหนังสือ">
+
+                        </div>
+
+                        <div class="admin-form-group">
+
+                            <label for="bookAuthor">
+                                ผู้แต่ง *
+                            </label>
+
+                            <input type="text"
+                                   id="bookAuthor"
+                                   required
+                                   maxlength="200"
+                                   placeholder="ระบุชื่อผู้แต่ง">
+
+                        </div>
+
+                        <div class="admin-form-group">
+
+                            <label for="bookCategory">
+                                หมวดหมู่ *
+                            </label>
+
+                            <input type="text"
+                                   id="bookCategory"
+                                   required
+                                   maxlength="100"
+                                   list="categoryList"
+                                   placeholder="เลือกหรือพิมพ์หมวดหมู่">
+
+                            <datalist id="categoryList">
+
+                                <option value="นิทานอีสป">
+
+                                <option value="นิทานคลาสสิก">
+
+                                <option value="นิทานสำหรับเด็ก">
+
+                                <option value="นิทานสอนใจ">
+
+                            </datalist>
+
+                        </div>
+
+                        <div class="admin-form-group">
+
+                            <label for="bookQuantity">
+                                จำนวนหนังสือทั้งหมด *
+                            </label>
+
+                            <input type="number"
+                                   id="bookQuantity"
+                                   min="0"
+                                   max="100000"
+                                   step="1"
+                                   value="3"
+                                   required>
+
+                            <small id="quantityHint">
+                                ระบุจำนวนหนังสือในระบบ
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label for="bookDescription">
+                        รายละเอียดหนังสือ
+                    </label>
+
+                    <textarea id="bookDescription"
+                              rows="5"
+                              maxlength="5000"
+                              placeholder="กรอกรายละเอียดหรือเรื่องย่อ"></textarea>
+
+                </div>
+
+                <div class="book-form-actions">
+
+                    <button type="button"
+                            id="cancelBookForm"
+                            class="admin-btn-outline">
+
+                        ยกเลิก
+
+                    </button>
+
+                    <button type="submit"
+                            id="saveBookBtn"
+                            class="admin-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        บันทึกหนังสือ
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <script type="module"
+            src="../js/admin-books.js">
+    </script>
+
+</body>
+
+</html>

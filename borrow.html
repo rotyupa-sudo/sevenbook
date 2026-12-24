@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ยืมหนังสือ | SEVENBOOK</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/borrow.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body data-page="borrow">
+
+    <div id="siteHeader"></div>
+
+    <main>
+
+        <section class="page-banner">
+
+            <span class="eyebrow">
+                ✦ BORROW A BOOK ✦
+            </span>
+
+            <h1>ยืมหนังสือนิทาน</h1>
+
+            <p>
+                เลือกหนังสือเล่มโปรด
+                แล้วออกเดินทางสู่โลกจินตนาการ
+            </p>
+
+            <div class="breadcrumb">
+
+                <a href="index.html">หน้าแรก</a>
+
+                <span>/</span>
+
+                <a href="books.html">หนังสือทั้งหมด</a>
+
+                <span>/</span>
+
+                <span>ยืมหนังสือ</span>
+
+            </div>
+
+        </section>
+
+        <section class="container loan-section">
+
+            <div id="loanMessage"
+                 class="auth-message"
+                 role="status"
+                 hidden></div>
+
+            <div id="borrowContent">
+
+                <p class="loading-message">
+                    กำลังโหลดข้อมูลหนังสือ...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="siteFooter"></div>
+
+    <script type="module"
+            src="js/loans.js"></script>
+
+</body>
+
+</html>

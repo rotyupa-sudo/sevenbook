@@ -1,0 +1,1993 @@
+/* =====================================
+   SEVENBOOK ADMIN DASHBOARD
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --cream: #FAF8EB;
+    --royal-blue: #264DC6;
+    --yellow: #FFC41D;
+    --orange: #FF5500;
+    --sky-blue: #A2DAF9;
+    --white: #FFFFFF;
+    --text: #26344A;
+    --muted: #758096;
+}
+
+/* ตั้งค่าพื้นฐาน */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: "Kanit", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =====================================
+   โครงสร้างหน้าหลัก
+===================================== */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =====================================
+   เมนูด้านซ้าย SIDEBAR
+===================================== */
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--royal-blue);
+    color: var(--white);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+/* =====================================
+   โลโก้ SEVENBOOK
+===================================== */
+
+.admin-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0 25px;
+}
+
+.admin-logo img {
+    display: block;
+    width: 195px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 100px;
+    object-fit: contain;
+}
+
+.admin-panel-label {
+    color: var(--sky-blue);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    padding: 0 15px 20px;
+}
+
+/* =====================================
+   เมนูผู้ดูแลระบบ
+===================================== */
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.admin-nav a,
+.admin-nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 15px;
+    color: var(--white);
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.admin-nav i {
+    width: 23px;
+    font-size: 17px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.admin-nav a:hover,
+.admin-nav button:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.admin-nav a.active {
+    background: var(--white);
+    color: var(--royal-blue);
+    font-weight: 500;
+}
+
+.admin-nav-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    margin: 18px 0 10px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    color: var(--sky-blue);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* =====================================
+   เนื้อหาด้านขวา
+===================================== */
+
+.admin-main {
+    width: calc(100% - 260px);
+    min-width: 0;
+    margin-left: 260px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-topbar h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--royal-blue);
+}
+
+.admin-topbar p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================
+   บัญชีผู้ดูแลระบบ
+===================================== */
+
+.admin-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    background: var(--white);
+    border-radius: 15px;
+}
+
+.admin-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-account strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--royal-blue);
+}
+
+.admin-account span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    background: var(--royal-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+/* =====================================
+   แบนเนอร์ต้อนรับ
+===================================== */
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.admin-welcome h2 {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.admin-welcome p {
+    font-size: 15px;
+}
+
+#dashboardDate {
+    display: inline-block;
+    margin-top: 15px;
+    background: rgba(255,255,255,0.65);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.welcome-icon {
+    font-size: 90px;
+    color: var(--royal-blue);
+    opacity: 0.8;
+    padding: 10px;
+}
+
+/* =====================================
+   การ์ดสถิติหลัก 4 ช่อง
+===================================== */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    min-width: 0;
+    min-height: 180px;
+    padding: 25px;
+    border-radius: 18px;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card i {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 16px;
+}
+
+.stat-card h2 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.stat-card span {
+    font-size: 12px;
+}
+
+.stat-sky {
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+}
+
+.stat-yellow {
+    background: var(--yellow);
+    color: var(--royal-blue);
+}
+
+.stat-orange {
+    background: var(--orange);
+    color: var(--white);
+}
+
+.stat-blue {
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+/* =====================================
+   การ์ดสถิติเพิ่มเติม 3 ช่อง
+===================================== */
+
+.admin-secondary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.small-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    padding: 22px;
+    border-radius: 15px;
+}
+
+.small-stat-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.blue-icon {
+    background: #E1ECFF;
+    color: var(--royal-blue);
+}
+
+.red-icon {
+    background: #FFE7E0;
+    color: #D43C18;
+}
+
+.green-icon {
+    background: #E0F5E7;
+    color: #198754;
+}
+
+.small-stat p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.small-stat h3 {
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--royal-blue);
+}
+
+/* =====================================
+   กล่องเนื้อหา
+===================================== */
+
+.admin-card {
+    min-width: 0;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(38,77,198,0.05);
+}
+
+.admin-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-card-heading h2 {
+    color: var(--royal-blue);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.admin-card-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* =====================================
+   กราฟสถิติ
+===================================== */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* =====================================
+   ปุ่ม
+===================================== */
+
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--royal-blue);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.admin-btn:hover {
+    background: var(--orange);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   ตารางรายการยืมคืน
+===================================== */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: #EDF3FF;
+    color: var(--royal-blue);
+    font-weight: 500;
+    text-align: left;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid #EEEEEE;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+    background: #FAFCFF;
+}
+
+/* =====================================
+   สถานะการยืมคืน
+===================================== */
+
+.admin-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-active {
+    background: #FFF1D0;
+    color: #986000;
+}
+
+.status-returned {
+    background: #DDF5E5;
+    color: #198754;
+}
+
+.status-overdue {
+    background: #FFE3E3;
+    color: #D52C2C;
+}
+
+/* =====================================
+   ข้อความแจ้งเตือน
+===================================== */
+
+.admin-message {
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-message.error {
+    background: #FFE3E3;
+    color: #B91C1C;
+}
+
+.admin-message.success {
+    background: #DDF5E5;
+    color: #198754;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.admin-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 15px 0;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+===================================== */
+
+@media (max-width: 1200px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-secondary-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .admin-main {
+        padding: 15px;
+    }
+
+    .admin-topbar {
+        gap: 10px;
+    }
+
+    .admin-topbar h1 {
+        font-size: 23px;
+    }
+
+    .admin-topbar p {
+        font-size: 12px;
+    }
+
+    .admin-account {
+        padding: 8px;
+    }
+
+    .admin-account > div:last-child {
+        display: none;
+    }
+
+    .admin-welcome {
+        padding: 25px;
+    }
+
+    .admin-welcome h2 {
+        font-size: 23px;
+    }
+
+    .admin-welcome p {
+        font-size: 13px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .admin-stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+        min-height: 150px;
+    }
+
+    .stat-card p {
+        font-size: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 32px;
+    }
+
+    .admin-card {
+        padding: 18px;
+    }
+
+    .admin-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .admin-card-heading h2 {
+        font-size: 18px;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =====================================
+   SEVENBOOK MEMBER MANAGEMENT
+===================================== */
+
+.member-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* Search and Filter */
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    background: #FAFCFF;
+    border: 1px solid #DCE4F2;
+    border-radius: 10px;
+}
+
+.admin-search i {
+    color: var(--royal-blue);
+}
+
+.admin-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.admin-search:focus-within {
+    border-color: var(--royal-blue);
+}
+
+.admin-select {
+    min-width: 150px;
+    padding: 12px 16px;
+    border: 1px solid #DCE4F2;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--royal-blue);
+    font-size: 14px;
+    outline: none;
+}
+
+/* Member Name */
+
+.member-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 160px;
+}
+
+.member-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+    font-size: 17px;
+}
+
+.member-name-cell strong {
+    font-weight: 500;
+    color: var(--royal-blue);
+}
+
+/* Account Status */
+
+.member-status-active {
+    background: #DDF5E5;
+    color: #198754;
+}
+
+.member-status-suspended {
+    background: #FFE3E3;
+    color: #D52C2C;
+}
+
+.member-status-unknown {
+    background: #EEEEEE;
+    color: #555555;
+}
+
+/* Action Buttons */
+
+.member-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.member-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.member-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-view {
+    background: #E1ECFF;
+    color: var(--royal-blue);
+}
+
+.action-suspend {
+    background: #FFE7E0;
+    color: #D43C18;
+}
+
+.action-activate {
+    background: #DDF5E5;
+    color: #198754;
+}
+
+/* Member Detail Modal */
+
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(850px, 92vw);
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: var(--white);
+    color: var(--text);
+    overflow-y: auto;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.18);
+}
+
+.admin-modal::backdrop {
+    background: rgba(20,35,65,0.55);
+}
+
+.admin-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+    background: var(--royal-blue);
+    color: var(--white);
+}
+
+.admin-modal-header h2 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.modal-close {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+    font-size: 20px;
+}
+
+.admin-modal-content {
+    padding: 25px;
+}
+
+.member-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--cream);
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.member-detail-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--sky-blue);
+    color: var(--royal-blue);
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.member-detail-header h3 {
+    color: var(--royal-blue);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.member-detail-header p {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.member-detail-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.member-detail-item {
+    background: #F5F8FF;
+    border-radius: 10px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+.member-detail-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.member-detail-item strong {
+    font-weight: 500;
+    color: var(--royal-blue);
+}
+
+.member-history-heading {
+    color: var(--royal-blue);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.member-history-table {
+    min-width: 650px;
+}
+
+.member-empty {
+    text-align: center;
+    padding: 40px 20px !important;
+    color: var(--muted);
+}
+
+.member-empty i {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: var(--sky-blue);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .member-admin-stats {
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .member-admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-select {
+        width: 100%;
+    }
+
+    .member-detail-info {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-modal-content {
+        padding: 15px;
+    }
+
+    .member-detail-header {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .member-detail-avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .member-detail-header h3 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =====================================
+   SEVENBOOK BOOK MANAGEMENT
+===================================== */
+
+.admin-book-table {
+    min-width: 1050px;
+}
+
+.admin-book-cover {
+    display: block;
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: var(--cream);
+    border: 1px solid #EEEEEE;
+}
+
+.admin-book-title {
+    display: block;
+    color: var(--royal-blue);
+    font-weight: 500;
+    font-size: 15px;
+    min-width: 150px;
+}
+
+.admin-book-author {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.book-stock {
+    font-weight: 500;
+    color: var(--royal-blue);
+}
+
+.stock-available {
+    color: #198754;
+}
+
+.stock-empty {
+    color: #D52C2C;
+}
+
+.book-status-available {
+    background: #DDF5E5;
+    color: #198754;
+}
+
+.book-status-unavailable {
+    background: #FFE3E3;
+    color: #D52C2C;
+}
+
+.book-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.book-action-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.book-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.book-edit-btn {
+    background: #E1ECFF;
+    color: var(--royal-blue);
+}
+
+.book-delete-btn {
+    background: #FFE7E0;
+    color: #D43C18;
+}
+
+.book-action-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================
+   Book Modal
+===================================== */
+
+.book-modal {
+    width: min(800px, 94vw);
+}
+
+.book-form-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.book-cover-section {
+    min-width: 0;
+}
+
+.book-cover-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: var(--cream);
+    border: 1px dashed #D3DDEE;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.book-cover-preview img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.book-form-fields {
+    min-width: 0;
+}
+
+/* =====================================
+   Form Fields
+===================================== */
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.admin-form-group label {
+    color: var(--royal-blue);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-form-group input,
+.admin-form-group textarea,
+.admin-form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    background: #FAFCFF;
+    color: var(--text);
+    border: 1px solid #DCE4F2;
+    border-radius: 9px;
+    font-family: "Kanit", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+    border-color: var(--royal-blue);
+    box-shadow: 0 0 0 3px rgba(38,77,198,0.08);
+}
+
+.admin-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.admin-form-group small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   Form Buttons
+===================================== */
+
+.book-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.admin-btn-outline {
+    padding: 10px 25px;
+    background: var(--white);
+    color: var(--royal-blue);
+    border: 1px solid var(--royal-blue);
+    border-radius: 25px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.admin-btn-outline:hover {
+    background: #EDF3FF;
+}
+
+.book-empty {
+    text-align: center;
+    padding: 40px 20px !important;
+    color: var(--muted);
+}
+
+.book-empty i {
+    display: block;
+    color: var(--sky-blue);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 600px) {
+
+    .book-form-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .book-cover-preview {
+        max-width: 220px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .book-cover-preview img {
+        height: 200px;
+    }
+
+    .book-form-actions {
+        justify-content: stretch;
+    }
+
+    .book-form-actions button {
+        flex: 1;
+    }
+
+}
+
+/* SEVENBOOK COVER UPLOAD */
+.cover-upload-box {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; padding: 20px 12px; text-align: center;
+    background: #F5F8FF; border: 2px dashed #A2DAF9;
+    border-radius: 15px;
+}
+.cover-upload-box:hover { border-color: #264DC6; }
+.upload-icon { font-size: 36px; color: #264DC6; }
+.cover-upload-box h4 { font-size: 15px; font-weight: 500; color: #264DC6; }
+.cover-upload-box p, .cover-upload-box small { font-size: 12px; color: #758096; }
+.cover-upload-box input[type="file"] { padding: 8px; font-size: 12px; }
+.cover-upload-box input::file-selector-button {
+    background: #264DC6; color: white; border: 0; border-radius: 8px;
+    padding: 9px; font-family: inherit; cursor: pointer; margin-right: 6px;
+}
+#coverFileName { font-size: 12px; color: #264DC6; overflow-wrap: anywhere; max-width: 100%; }
+.remove-cover-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 10px; border: 1px solid #FFD4C4;
+    border-radius: 9px; background: #FFF0EA; color: #FF5500;
+    font: inherit; font-size: 13px; cursor: pointer;
+}
+.remove-cover-btn:hover { background: #FFE1D5; }
+.cover-upload-box:has(input:disabled) { opacity: .6; pointer-events: none; }
+
+
+/* =====================================
+   SEVENBOOK ADMIN BORROWED BOOKS
+===================================== */
+
+.borrowed-main {
+    min-width: 0;
+    font-family: "Kanit", sans-serif;
+    background: #FAF8EB;
+}
+
+.borrowed-header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.borrowed-header-title h1 {
+    color: #264DC6;
+    font-size: 25px;
+    margin: 0;
+}
+
+.borrowed-header-title p {
+    color: #80899B;
+    font-size: 13px;
+    margin: 3px 0 0;
+}
+
+.borrowed-content {
+    padding: 30px;
+}
+
+.borrowed-content [hidden] {
+    display: none !important;
+}
+
+/* Banner */
+
+.borrowed-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #A2DAF9;
+    padding: 30px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    color: #264DC6;
+}
+
+.borrowed-banner span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.borrowed-banner h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.borrowed-banner p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.borrowed-banner > i {
+    font-size: 65px;
+    margin-left: 20px;
+    opacity: 0.8;
+}
+
+/* Statistics */
+
+.borrowed-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.borrowed-stat {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(38, 77, 198, 0.05);
+}
+
+.borrowed-stat-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.borrowed-stat-icon.blue {
+    background: #E5EDFF;
+    color: #264DC6;
+}
+
+.borrowed-stat-icon.green {
+    background: #DDF5E9;
+    color: #16835C;
+}
+
+.borrowed-stat-icon.orange {
+    background: #FFE8DE;
+    color: #FF5500;
+}
+
+.borrowed-stat p {
+    color: #667085;
+    font-size: 14px;
+    margin: 0;
+}
+
+.borrowed-stat h2 {
+    font-size: 34px;
+    font-weight: 600;
+    color: #264DC6;
+    margin: 4px 0;
+}
+
+.borrowed-stat small {
+    color: #8B95A5;
+    font-size: 12px;
+}
+
+/* Table Card */
+
+.borrowed-table-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 4px 18px rgba(38, 77, 198, 0.04);
+}
+
+.borrowed-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.borrowed-section-heading h2 {
+    font-size: 21px;
+    color: #264DC6;
+    margin: 0;
+}
+
+.borrowed-section-heading p {
+    font-size: 13px;
+    color: #80899B;
+    margin: 5px 0 0;
+}
+
+/* Filters */
+
+.borrowed-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.borrowed-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #DFE5EE;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.borrowed-search i {
+    color: #264DC6;
+}
+
+.borrowed-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: "Kanit", sans-serif;
+    font-size: 14px;
+}
+
+.borrowed-filters select {
+    padding: 10px 15px;
+    border: 1px solid #DFE5EE;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: "Kanit", sans-serif;
+    color: #344054;
+}
+
+/* Buttons */
+
+.borrowed-refresh,
+.borrowed-reset,
+.borrowed-return-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-family: "Kanit", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.borrowed-refresh {
+    background: #E5EDFF;
+    color: #264DC6;
+}
+
+.borrowed-reset {
+    background: #FFC41D;
+    color: #264DC6;
+}
+
+.borrowed-return-btn {
+    background: #264DC6;
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.borrowed-return-btn:hover {
+    background: #193BAA;
+}
+
+.borrowed-refresh:hover,
+.borrowed-reset:hover {
+    filter: brightness(0.95);
+}
+
+.borrowed-return-btn:disabled,
+.borrowed-refresh:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Table */
+
+.borrowed-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.borrowed-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.borrowed-table th {
+    padding: 16px 12px;
+    background: #264DC6;
+    color: #FFFFFF;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.borrowed-table th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.borrowed-table th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.borrowed-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #EDF0F5;
+    vertical-align: middle;
+    color: #344054;
+}
+
+.borrowed-table tbody tr:hover {
+    background: #F7F9FC;
+}
+
+.borrowed-cover {
+    width: 58px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #FAF8EB;
+}
+
+.borrowed-book-title {
+    color: #264DC6;
+    font-weight: 500;
+}
+
+.borrowed-member-name {
+    display: block;
+    font-weight: 500;
+}
+
+.borrowed-member-email {
+    display: block;
+    color: #80899B;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Status */
+
+.borrowed-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.borrowed-status.normal {
+    background: #DDF5E9;
+    color: #16835C;
+}
+
+.borrowed-status.overdue {
+    background: #FFE8DE;
+    color: #D9480F;
+}
+
+.borrowed-empty {
+    padding: 50px !important;
+    text-align: center;
+    color: #80899B !important;
+}
+
+.borrowed-empty i {
+    display: block;
+    font-size: 35px;
+    color: #A2DAF9;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+
+.borrowed-footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    color: #80899B;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .borrowed-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .borrowed-stat {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .borrowed-content {
+        padding: 15px;
+    }
+
+    .borrowed-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .borrowed-banner {
+        padding: 22px;
+    }
+
+    .borrowed-banner h2 {
+        font-size: 22px;
+    }
+
+    .borrowed-banner > i {
+        display: none;
+    }
+
+    .borrowed-table-card {
+        padding: 15px;
+    }
+
+    .borrowed-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .borrowed-filters {
+        flex-direction: column;
+    }
+
+    .borrowed-search {
+        min-width: 0;
+    }
+
+}
+
+
+/* =====================================
+   SEVENBOOK ADMIN TRANSACTIONS
+===================================== */
+
+.transaction-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.borrowed-stat-icon.yellow {
+    background: #FFF4CD;
+    color: #B88900;
+}
+
+/* Action Buttons */
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.transaction-export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #16835C;
+    color: #FFFFFF;
+    font-family: "Kanit", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.transaction-export:hover {
+    background: #116B4B;
+}
+
+.transaction-export:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Date Filters */
+
+.transaction-date-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #F7F9FC;
+}
+
+.transaction-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.transaction-date-field label {
+    color: #667085;
+    font-size: 13px;
+}
+
+.transaction-date-field input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1px solid #DFE5EE;
+    border-radius: 9px;
+    background: #FFFFFF;
+    font-family: "Kanit", sans-serif;
+    font-size: 14px;
+    color: #344054;
+}
+
+.transaction-date-field input:focus {
+    outline: 2px solid #A2DAF9;
+    border-color: #264DC6;
+}
+
+/* Table */
+
+.transaction-table {
+    min-width: 1100px;
+}
+
+.transaction-table td {
+    font-size: 13px;
+}
+
+.transaction-table th {
+    white-space: nowrap;
+}
+
+.transaction-table .borrowed-book-title {
+    min-width: 120px;
+    display: inline-block;
+}
+
+/* Status */
+
+.transaction-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.transaction-status.borrowed {
+    background: #E5EDFF;
+    color: #264DC6;
+}
+
+.transaction-status.returned {
+    background: #DDF5E9;
+    color: #16835C;
+}
+
+.transaction-status.overdue {
+    background: #FFE8DE;
+    color: #D9480F;
+}
+
+.transaction-status.returned-late {
+    background: #FFF4CD;
+    color: #9A6700;
+}
+
+/* Pagination */
+
+.transaction-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 25px;
+}
+
+.transaction-pagination button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid #DCE5F6;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #264DC6;
+    font-family: "Kanit", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.transaction-pagination button:hover:not(:disabled) {
+    background: #E5EDFF;
+}
+
+.transaction-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.transaction-pagination span {
+    color: #667085;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1250px) {
+
+    .transaction-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .transaction-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-actions {
+        width: 100%;
+    }
+
+    .transaction-actions button {
+        flex: 1;
+    }
+
+    .transaction-date-filters {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+
+    .transaction-date-field {
+        min-width: 0;
+    }
+
+    .transaction-pagination {
+        gap: 10px;
+    }
+
+    .transaction-pagination button {
+        padding: 8px 12px;
+    }
+
+}
