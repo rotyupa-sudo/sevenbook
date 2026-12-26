@@ -4,7 +4,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -23,8 +22,6 @@
 
     <main>
 
-        <!-- Page Banner -->
-
         <section class="page-banner">
 
             <span class="eyebrow">
@@ -33,48 +30,34 @@
 
             <h1>คืนหนังสือนิทาน</h1>
 
+
         </section>
 
-
-        <!-- แถบค้นหาและตัวกรอง -->
+        <!-- แถบค้นหา -->
 
         <section class="return-search-section">
 
             <div class="return-search-box">
 
-                <!-- ช่องค้นหาหนังสือ -->
-
                 <div class="return-search-input">
 
                     <i class="fa-solid fa-magnifying-glass"></i>
 
-                    <input
-                        type="search"
-                        id="returnSearch"
-                        placeholder="ค้นหาชื่อหนังสือ..."
-                        aria-label="ค้นหาชื่อหนังสือ">
+                    <input type="search"
+                           id="returnSearch"
+                           placeholder="ค้นหาชื่อหนังสือ..."
+                           aria-label="ค้นหาชื่อหนังสือ">
 
                 </div>
-
-
-                <!-- Dropdown สถานะ -->
 
                 <div class="return-search-filter">
 
                     <select id="returnStatus"
                             aria-label="เลือกสถานะ">
 
-                        <option value="all">
-                            ทุกสถานะ
-                        </option>
-
-                        <option value="normal">
-                            ยังไม่เกินกำหนด
-                        </option>
-
-                        <option value="overdue">
-                            เกินกำหนด
-                        </option>
+                        <option value="all">ทุกสถานะ</option>
+                        <option value="normal">ยังไม่เกินกำหนด</option>
+                        <option value="overdue">เกินกำหนด</option>
 
                     </select>
 
@@ -82,13 +65,9 @@
 
                 </div>
 
-
-                <!-- ปุ่มล้างตัวกรอง -->
-
-                <button
-                    type="button"
-                    id="clearReturnFilter"
-                    class="btn btn-yellow">
+                <button type="button"
+                        id="clearReturnFilter"
+                        class="btn btn-yellow">
 
                     ล้างตัวกรอง
 
@@ -98,42 +77,79 @@
 
         </section>
 
-
-        <!-- ส่วนตารางคืนหนังสือ -->
-
         <section class="container loan-section">
 
-            <!-- เก็บตัวกรองเดิมไว้สำหรับ loans.js -->
+            <!-- สรุปจำนวนหนังสือ -->
 
-            <div class="return-toolbar" hidden>
+            <div class="return-summary">
 
-                <div class="return-filters">
+                <div class="return-stat stat-blue">
 
-                    <button type="button"
-                            class="return-filter active"
-                            data-filter="all"
-                            aria-pressed="true">
-                        ทั้งหมด
-                    </button>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
 
-                    <button type="button"
-                            class="return-filter"
-                            data-filter="normal"
-                            aria-pressed="false">
-                        ยังไม่เกินกำหนด
-                    </button>
+                    <div>
+                        <p>กำลังยืมทั้งหมด</p>
+                        <h2><span id="returnTotal">—</span> เล่ม</h2>
+                    </div>
 
-                    <button type="button"
-                            class="return-filter"
-                            data-filter="overdue"
-                            aria-pressed="false">
-                        เกินกำหนด
-                    </button>
+                </div>
+
+                <div class="return-stat stat-yellow">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <p>ยังไม่เกินกำหนด</p>
+                        <h2><span id="returnNormal">—</span> เล่ม</h2>
+                    </div>
+
+                </div>
+
+                <div class="return-stat stat-orange">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>เกินกำหนดคืน</p>
+                        <h2><span id="returnOverdue">—</span> เล่ม</h2>
+                    </div>
 
                 </div>
 
             </div>
 
+            <!-- ตัวกรองเดิมสำหรับ JavaScript -->
+
+            <div class="return-toolbar" hidden>
+
+                <button type="button"
+                        class="return-filter active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    ทั้งหมด
+                </button>
+
+                <button type="button"
+                        class="return-filter"
+                        data-filter="normal"
+                        aria-pressed="false">
+                    ยังไม่เกินกำหนด
+                </button>
+
+                <button type="button"
+                        class="return-filter"
+                        data-filter="overdue"
+                        aria-pressed="false">
+                    เกินกำหนด
+                </button>
+
+            </div>
 
             <!-- ข้อความแจ้งเตือน -->
 
@@ -143,8 +159,7 @@
                  hidden>
             </div>
 
-
-            <!-- ตารางหนังสือ -->
+            <!-- รายการหนังสือ -->
 
             <div id="returnList">
 
@@ -158,19 +173,9 @@
 
     </main>
 
-
-    <!-- Footer -->
-
     <div id="siteFooter"></div>
 
-
-    <!-- ระบบยืมคืนหนังสือเดิม -->
-
-    <script type="module"
-            src="js/loans.js"></script>
-
-
-    <!-- เชื่อม Dropdown กับตัวกรองเดิม -->
+    <script type="module" src="js/loans.js"></script>
 
     <script>
 
@@ -183,15 +188,10 @@
         const clearReturnFilter =
             document.getElementById("clearReturnFilter");
 
-
-        // เมื่อเปลี่ยนสถานะ
-
         returnStatus.addEventListener("change", () => {
 
-            const selectedFilter = returnStatus.value;
-
             const filterButton = document.querySelector(
-                `.return-filter[data-filter="${selectedFilter}"]`
+                `.return-filter[data-filter="${returnStatus.value}"]`
             );
 
             if (filterButton) {
@@ -200,13 +200,9 @@
 
         });
 
-
-        // ล้างตัวกรองทั้งหมด
-
         clearReturnFilter.addEventListener("click", () => {
 
             returnSearch.value = "";
-
             returnStatus.value = "all";
 
             returnSearch.dispatchEvent(

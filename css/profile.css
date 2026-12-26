@@ -1,325 +1,1457 @@
-@import url("member-common.css");
 
-/* SEVENBOOK - PROFILE PAGE */
+/* =========================================
+   SEVENBOOK PROFILE PAGE
+   RETRO LIBRARY x MEMBERSHIP CARD
+========================================= */
 
-.profile-layout {
+body[data-page="profile"] {
+
+    --profile-blue: #264DC6;
+    --profile-yellow: #FFC41D;
+    --profile-orange: #FF5500;
+    --profile-sky: #A2DAF9;
+    --profile-cream: #FAF8EB;
+    --profile-white: #FFFFFF;
+
+    background: var(--profile-cream);
+    font-family: "Kanit", sans-serif;
+    color: var(--profile-blue);
+
+}
+
+body[data-page="profile"] .profile-section,
+body[data-page="profile"] .profile-section * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+body[data-page="profile"] .profile-section {
+
+    width: calc(100% - 40px);
+    max-width: 1150px;
+
+    margin: 0 auto !important;
+    padding: 45px 0 90px !important;
+
+}
+
+body[data-page="profile"] .profile-layout {
+
     display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
+
+    grid-template-columns: 265px minmax(0, 1fr);
+
     gap: 30px;
     align-items: start;
+
 }
 
-/* เมนูด้านซ้าย */
+/* =========================================
+   SIDEBAR
+========================================= */
 
-.profile-sidebar {
-    background: #264DC6;
-    color: white;
-    border-radius: 20px;
-    padding: 35px 20px;
-    text-align: center;
+body[data-page="profile"] .profile-sidebar {
+
     position: sticky;
-    top: 20px;
+    top: 110px;
+
+    background: var(--profile-blue);
+    color: var(--profile-white);
+
+    padding: 32px 20px;
+
+    border: 1px solid var(--profile-blue);
+    border-radius: 12px;
+
+    box-shadow: 6px 6px 0 var(--profile-yellow);
+
+    text-align: center;
+
 }
 
-.profile-avatar {
+/* รูปโปรไฟล์ */
+
+body[data-page="profile"] .profile-avatar {
+
     width: 100px;
     height: 100px;
-    background: #A2DAF9;
-    color: #264DC6;
-    border: 5px solid #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--profile-yellow);
+
+    border: 4px solid #FFFFFF;
     border-radius: 50%;
+
     margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+    color: var(--profile-blue);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+
+}
+
+body[data-page="profile"] .profile-avatar i {
+
     font-size: 42px;
+    color: var(--profile-blue);
+
 }
 
-.profile-sidebar h2 {
-    color: white;
+/* ชื่อสมาชิก */
+
+body[data-page="profile"] #sidebarName {
+
+    color: #FFFFFF;
     font-size: 23px;
+    font-weight: 600;
+
+    margin: 0 0 5px;
+
     overflow-wrap: anywhere;
+
 }
 
-.profile-sidebar p {
-    color: #A2DAF9;
-    margin-top: 5px;
+body[data-page="profile"] #sidebarUsername {
+
+    color: var(--profile-sky);
+    font-size: 15px;
+
+    margin: 0;
+
     overflow-wrap: anywhere;
+
 }
 
-.profile-decoration {
-    color: #FFC41D;
+/* ดาวตกแต่ง */
+
+body[data-page="profile"] .profile-decoration {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
     font-size: 24px;
-    letter-spacing: 12px;
-    margin: 20px 0;
+    color: var(--profile-yellow);
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+
+    margin-bottom: 20px;
+
 }
 
-.profile-menu {
+/* =========================================
+   SIDEBAR MENU
+========================================= */
+
+body[data-page="profile"] .profile-menu {
+
     display: flex;
     flex-direction: column;
+
     gap: 10px;
+
     text-align: left;
-    border-top: 1px solid #ffffff40;
-    padding-top: 20px;
+
 }
 
-.profile-menu a,
-.profile-menu button {
+body[data-page="profile"] .profile-menu a {
+
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 14px 15px;
-    border-radius: 10px;
-    color: white;
-    background: transparent;
-    border: none;
-    text-decoration: none;
-    font-family: inherit;
+
+    gap: 12px;
+
+    min-height: 48px;
+    padding: 12px 14px;
+
+    border-radius: 8px;
+
+    color: #FFFFFF;
+
     font-size: 15px;
-    text-align: left;
-    cursor: pointer;
-    transition: 0.2s;
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease,
+                color 0.2s ease;
+
 }
 
-.profile-menu a.active,
-.profile-menu a:hover {
-    background: #ffffff20;
+body[data-page="profile"] .profile-menu a i {
+
+    width: 20px;
+
+    font-size: 16px;
+    text-align: center;
+
 }
 
-.profile-menu button {
-    background: #FF5500;
-    margin-top: 15px;
+body[data-page="profile"] .profile-menu a.active {
+
+    background: rgba(255,255,255,0.15);
+
+    color: #FFFFFF;
+
+}
+
+body[data-page="profile"] .profile-menu a:hover {
+
+    background: var(--profile-yellow);
+
+    color: var(--profile-blue);
+
+}
+
+/* ปุ่มออกจากระบบ */
+
+body[data-page="profile"] .profile-logout {
+
+    display: flex;
+    align-items: center;
     justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 50px;
+
+    margin-top: 30px;
+    padding: 12px;
+
+    background: var(--profile-orange);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Kanit", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
 }
 
-.profile-menu button:hover {
-    background: #df4b00;
+body[data-page="profile"] .profile-logout:hover {
+
+    background: #E64C00;
+
 }
 
-/* เนื้อหาด้านขวา */
+body[data-page="profile"] .profile-logout:disabled {
 
-.profile-main {
-    min-width: 0;
+    opacity: 0.6;
+    cursor: not-allowed;
+
+}
+
+/* =========================================
+   PROFILE CONTENT
+========================================= */
+
+body[data-page="profile"] .profile-content {
+
     display: flex;
     flex-direction: column;
+
     gap: 25px;
+
+    width: 100%;
+    min-width: 0;
+
 }
 
-.profile-welcome {
-    background: #A2DAF9;
-    border-radius: 18px;
-    padding: 30px;
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+body[data-page="profile"] .profile-welcome {
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 20px;
-}
 
-.profile-welcome span {
-    color: #264DC6;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
+    min-height: 170px;
 
-.profile-welcome h2 {
-    color: #264DC6;
-    font-size: 30px;
-    margin: 8px 0;
-    overflow-wrap: anywhere;
-}
+    background: var(--profile-yellow);
+    color: var(--profile-blue);
 
-.profile-welcome p {
-    color: #264DC6;
-    font-size: 15px;
-}
-
-.profile-welcome > i {
-    font-size: 65px;
-    color: #264DC6;
-}
-
-.profile-card {
-    background: white;
-    border: 1px solid #e4e1d6;
-    border-radius: 18px;
     padding: 30px;
+
+    border: 1px solid var(--profile-blue);
+    border-radius: 12px;
+
+    box-shadow: 5px 5px 0 var(--profile-blue);
+
 }
 
-.profile-card-heading {
-    margin-bottom: 25px;
+body[data-page="profile"] .profile-welcome-text {
+
+    flex: 1;
+    min-width: 0;
+
 }
 
-.profile-card-heading span {
-    color: #FF5500;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
+body[data-page="profile"] .profile-eyebrow {
 
-.profile-card-heading h2 {
-    color: #264DC6;
-    font-size: 28px;
-    margin-top: 8px;
-}
-
-.profile-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.profile-field label {
     display: block;
-    color: #264DC6;
-    font-size: 15px;
-    margin-bottom: 8px;
-}
 
-.profile-value {
-    background: #FAF8EB;
-    border: 1px solid #e4e1d6;
-    border-radius: 8px;
-    padding: 14px 15px;
-    color: #264DC6;
-    overflow-wrap: anywhere;
-}
-
-/* สถิติสมาชิก */
-
-.profile-stats {
-    margin-bottom: 0;
-    gap: 12px;
-}
-
-.profile-stats .member-stat {
-    padding: 20px 8px;
-}
-
-.profile-stats .member-stat h2 {
-    font-size: 34px;
-}
-
-.profile-stats .member-stat p {
     font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 12px;
+
 }
 
-/* หนังสือที่กำลังยืม */
+body[data-page="profile"] .profile-welcome .profile-eyebrow {
 
-.profile-book-row {
+    color: var(--profile-blue);
+
+}
+
+body[data-page="profile"] .profile-welcome h1 {
+
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--profile-blue);
+
+    margin: 0 0 10px;
+
+    overflow-wrap: anywhere;
+
+}
+
+body[data-page="profile"] .profile-welcome p {
+
+    font-size: 15px;
+
+    color: var(--profile-blue);
+
+    margin: 0;
+
+}
+
+body[data-page="profile"] .profile-welcome > i {
+
+    font-size: 65px;
+    color: var(--profile-blue);
+
+}
+
+/* =========================================
+   RETRO LIBRARY CARD
+========================================= */
+
+body[data-page="profile"] .profile-card {
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--profile-blue);
+    border-radius: 12px;
+
+    box-shadow: 5px 5px 0 var(--profile-yellow);
+
+    padding: 30px;
+
+    min-width: 0;
+
+    scroll-margin-top: 120px;
+
+}
+
+body[data-page="profile"] .profile-card-heading {
+
+    margin-bottom: 28px;
+
+}
+
+body[data-page="profile"] .profile-card-heading .profile-eyebrow {
+
+    color: var(--profile-orange);
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+
+}
+
+body[data-page="profile"] .profile-card-heading h2 {
+
+    color: var(--profile-blue);
+
+    font-size: 27px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    margin: 0;
+
+}
+
+/* =========================================
+   PERSONAL INFORMATION
+========================================= */
+
+body[data-page="profile"] .profile-fields {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+body[data-page="profile"] .profile-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+body[data-page="profile"] .profile-label {
+
+    font-size: 15px;
+    font-weight: 400;
+
+    color: var(--profile-blue);
+
+}
+
+body[data-page="profile"] .profile-value {
+
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid #eeeeee;
+
+    width: 100%;
+    min-height: 52px;
+
+    background: var(--profile-cream);
+
+    border: 1px solid #E4E1D6;
+    border-radius: 7px;
+
+    padding: 13px 15px;
+
+    font-size: 15px;
+    color: var(--profile-blue);
+
+    overflow-wrap: anywhere;
+
 }
 
-.profile-book-row img {
-    width: 70px;
-    height: 95px;
-    object-fit: contain;
-    background: #FAF8EB;
-    border-radius: 5px;
+/* =========================================
+   PROFILE STATISTICS
+========================================= */
+
+body[data-page="profile"] .profile-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
 }
 
-.profile-book-info {
+body[data-page="profile"] .profile-stat {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 155px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--profile-blue);
+    border-radius: 10px;
+
+    box-shadow: 4px 4px 0 var(--profile-yellow);
+
+    padding: 20px 10px;
+
+    text-align: center;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+}
+
+body[data-page="profile"] .profile-stat > i {
+
+    font-size: 28px;
+    color: var(--profile-blue);
+
+    margin-bottom: 12px;
+
+}
+
+body[data-page="profile"] .profile-stat h2 {
+
+    font-size: 34px;
+    font-weight: 600;
+
+    color: var(--profile-blue);
+
+    margin: 0 0 8px;
+
+    line-height: 1.2;
+
+}
+
+body[data-page="profile"] .profile-stat p {
+
+    font-size: 13px;
+    color: var(--profile-blue);
+
+    margin: 0;
+
+}
+
+body[data-page="profile"] .profile-stat.overdue > i,
+body[data-page="profile"] .profile-stat.overdue h2 {
+
+    color: var(--profile-orange);
+
+}
+
+body[data-page="profile"] .profile-stat:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 4px 7px 0 var(--profile-yellow);
+
+}
+
+/* =========================================
+   BORROWED BOOKS
+========================================= */
+
+body[data-page="profile"] #profileBooks {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    width: 100%;
+
+}
+
+body[data-page="profile"] .profile-book-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+
+    padding: 24px 0;
+
+    border-bottom: 1px solid #E5E5E5;
+
+    width: 100%;
+
+}
+
+/* =========================================
+   3D BOOK COVER
+========================================= */
+
+body[data-page="profile"] .profile-book-row > img {
+
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 105px;
+    height: 105px;
+
+    padding: 0;
+
+    object-fit: cover;
+
+    background: var(--profile-cream);
+
+    border-radius: 2px 4px 4px 2px;
+
+    box-shadow:
+
+        1px 1px 0 #FFFFFF,
+        2px 2px 0 #DADADA,
+        3px 3px 0 #FFFFFF,
+        4px 4px 0 #CCCCCC,
+        5px 5px 0 #FFFFFF,
+        6px 6px 0 #264DC6,
+        9px 12px 15px rgba(0,0,0,0.15);
+
+    transition: transform 0.25s ease;
+
+}
+
+body[data-page="profile"] .profile-book-row > img:hover {
+
+    transform: translateY(-4px);
+
+}
+
+/* รายละเอียดหนังสือ */
+
+body[data-page="profile"] .profile-book-info {
+
     flex: 1;
+    min-width: 0;
+
+}
+
+body[data-page="profile"] .profile-book-info h3 {
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--profile-blue);
+
+    line-height: 1.5;
+
+    margin: 0 0 6px;
+
+    overflow-wrap: anywhere;
+
+}
+
+body[data-page="profile"] .profile-book-info p {
+
+    font-size: 14px;
+
+    color: #777777;
+
+    line-height: 1.7;
+
+    margin: 0 0 4px;
+
+}
+
+/* สถานะการยืม */
+
+body[data-page="profile"] .profile-book-info .history-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    margin-top: 6px;
+    padding: 5px 12px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+body[data-page="profile"] .profile-book-row > a,
+body[data-page="profile"] .profile-btn-blue,
+body[data-page="profile"] .profile-btn-orange {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: "Kanit", sans-serif;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+
+}
+
+body[data-page="profile"] .profile-book-row > a,
+body[data-page="profile"] .profile-btn-orange {
+
+    background: var(--profile-orange);
+
+}
+
+body[data-page="profile"] .profile-btn-blue {
+
+    background: var(--profile-blue);
+
+}
+
+body[data-page="profile"] .profile-book-row > a:hover,
+body[data-page="profile"] .profile-btn-orange:hover {
+
+    background: #E64C00;
+
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+}
+
+body[data-page="profile"] .profile-btn-blue:hover {
+
+    background: #1C3DA6;
+
+    color: #FFFFFF;
+
+    transform: translateY(-2px);
+
+}
+
+/* ปุ่มด้านล่าง */
+
+body[data-page="profile"] .profile-card-footer {
+
+    display: flex;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+body[data-page="profile"] .profile-empty {
+
+    text-align: center;
+
+    background: var(--profile-cream);
+
+    border: 1px dashed #D5D5D5;
+    border-radius: 10px;
+
+    padding: 40px 20px;
+
+}
+
+body[data-page="profile"] .profile-empty > i {
+
+    display: block;
+
+    font-size: 45px;
+
+    color: var(--profile-blue);
+
+    margin-bottom: 15px;
+
+}
+
+body[data-page="profile"] .profile-empty h3 {
+
+    color: var(--profile-blue);
+
+    font-size: 20px;
+
+    margin-bottom: 10px;
+
+}
+
+body[data-page="profile"] .profile-empty p {
+
+    font-size: 14px;
+
+    color: #777777;
+
+}
+
+body[data-page="profile"] .profile-empty .btn {
+
+    background: var(--profile-blue);
+    color: #FFFFFF;
+
+    border-radius: 50px;
+
+}
+
+/* =========================================
+   LOADING & MESSAGE
+========================================= */
+
+body[data-page="profile"] .loading-message {
+
+    text-align: center;
+
+    color: var(--profile-blue);
+
+    padding: 30px 15px;
+
+}
+
+body[data-page="profile"] #memberMessage:not([hidden]) {
+
+    margin-bottom: 25px;
+
+}
+
+body[data-page="profile"] [hidden] {
+
+    display: none !important;
+
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+    body[data-page="profile"] .profile-layout {
+
+        grid-template-columns: 220px minmax(0, 1fr);
+
+        gap: 22px;
+
+    }
+
+    body[data-page="profile"] .profile-sidebar {
+
+        padding: 25px 15px;
+
+    }
+
+    body[data-page="profile"] .profile-stats {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    body[data-page="profile"] .profile-card {
+
+        padding: 25px;
+
+    }
+
+    body[data-page="profile"] .profile-welcome h1 {
+
+        font-size: 28px;
+
+    }
+
+    body[data-page="profile"] .profile-book-row {
+
+        gap: 18px;
+
+        flex-wrap: wrap;
+
+    }
+
+    body[data-page="profile"] .profile-book-row > a {
+
+        margin-left: auto;
+
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    body[data-page="profile"] .profile-section {
+
+        width: calc(100% - 32px);
+
+        padding: 25px 0 50px !important;
+
+    }
+
+    body[data-page="profile"] .profile-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 25px;
+
+    }
+
+    body[data-page="profile"] .profile-sidebar {
+
+        position: static;
+
+        width: 100%;
+
+    }
+
+    body[data-page="profile"] .profile-menu {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+
+    }
+
+    body[data-page="profile"] .profile-menu a {
+
+        font-size: 13px;
+
+        padding: 10px;
+
+    }
+
+    body[data-page="profile"] .profile-welcome {
+
+        min-height: 140px;
+
+        padding: 22px;
+
+    }
+
+    body[data-page="profile"] .profile-welcome h1 {
+
+        font-size: 25px;
+
+    }
+
+    body[data-page="profile"] .profile-welcome > i {
+
+        font-size: 42px;
+
+    }
+
+    body[data-page="profile"] .profile-card {
+
+        padding: 22px;
+
+    }
+
+    body[data-page="profile"] .profile-card-heading h2 {
+
+        font-size: 23px;
+
+    }
+
+    body[data-page="profile"] .profile-fields {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+
+    }
+
+    body[data-page="profile"] .profile-stat {
+
+        min-height: 135px;
+
+    }
+
+    body[data-page="profile"] .profile-book-row > img {
+
+        width: 85px;
+        height: 85px;
+
+    }
+
+    body[data-page="profile"] .profile-book-info h3 {
+
+        font-size: 17px;
+
+    }
+
+    body[data-page="profile"] .profile-book-info p {
+
+        font-size: 13px;
+
+    }
+
+    body[data-page="profile"] .profile-book-row > a {
+
+        width: 100%;
+
+        margin-top: 5px;
+
+    }
+
+    body[data-page="profile"] .profile-card-footer {
+
+        flex-direction: column;
+
+    }
+
+    body[data-page="profile"] .profile-card-footer a {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    body[data-page="profile"] .profile-menu {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    body[data-page="profile"] .profile-welcome > i {
+
+        display: none;
+
+    }
+
+    body[data-page="profile"] .profile-card {
+
+        padding: 18px;
+
+    }
+
+    body[data-page="profile"] .profile-stat h2 {
+
+        font-size: 28px;
+
+    }
+
+}
+
+/* ลดการเคลื่อนไหวตามการตั้งค่าของผู้ใช้ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body[data-page="profile"] .profile-section * {
+
+        transition: none !important;
+
+    }
+
+}
+
+/* =========================================
+   เปลี่ยนพื้นหลังสีเหลืองเป็นสีฟ้า
+========================================= */
+
+/* พื้นหลังรูปโปรไฟล์ */
+
+body[data-page="profile"] .profile-avatar {
+    background: #A2DAF9 !important;
+}
+
+/* พื้นหลังกรอบข้อความต้อนรับ */
+
+body[data-page="profile"] .profile-welcome {
+    background: #A2DAF9 !important;
+}
+
+/* ซ่อนกรอบข้อความต้อนรับทั้งหมด */
+
+body[data-page="profile"] .profile-welcome {
+    display: none !important;
+}
+
+/* =================================
+   PROFILE SIDEBAR - ไม่เลื่อนตามหน้าจอ
+================================= */
+
+body[data-page="profile"] .profile-sidebar {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+
+    align-self: start !important;
+
+    height: fit-content !important;
+    margin-top: 0 !important;
+
+    transform: none !important;
+}
+
+/* จัดขอบด้านบนทั้งสองฝั่งให้ตรงกัน */
+
+body[data-page="profile"] .profile-layout {
+    align-items: start !important;
+}
+
+/* =================================
+   ซ่อนกรอบหนังสือที่กำลังยืม
+================================= */
+
+body[data-page="profile"] #borrowedBooks {
+    display: none !important;
+}
+
+/* =================================
+   ซ่อนกล่องสถิติหน้าโปรไฟล์
+================================= */
+
+body[data-page="profile"] .profile-stats {
+    display: none !important;
+}
+
+/* =====================================
+   PROFILE - EQUAL HEIGHT
+   ปรับความสูงทั้งสองฝั่งให้เท่ากัน
+===================================== */
+
+body[data-page="profile"] .profile-layout {
+    align-items: stretch !important;
+}
+
+/* Sidebar ฝั่งซ้าย */
+
+body[data-page="profile"] .profile-sidebar {
+    position: static !important;
+    align-self: stretch !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* พื้นที่เนื้อหาฝั่งขวา */
+
+body[data-page="profile"] .profile-content {
+    display: flex !important;
+    flex-direction: column;
+    align-self: stretch !important;
+    height: auto !important;
     min-width: 0;
 }
 
-.profile-book-info h3 {
+/* กรอบข้อมูลส่วนตัว */
+
+body[data-page="profile"] #personalInformation {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+/* กระจายช่องข้อมูลส่วนตัว */
+
+body[data-page="profile"] .profile-fields {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: space-evenly;
+    gap: 30px 24px;
+}
+
+/* เพิ่มความสูงช่องข้อมูล */
+
+body[data-page="profile"] .profile-value {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* รองรับหน้าจอมือถือ */
+
+@media (max-width: 768px) {
+
+    body[data-page="profile"] .profile-layout {
+        display: flex !important;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    body[data-page="profile"] .profile-sidebar,
+    body[data-page="profile"] .profile-content {
+        width: 100%;
+        height: auto !important;
+    }
+
+    body[data-page="profile"] .profile-fields {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* =====================================
+   PROFILE LABEL - ตัวอักษรหนา
+===================================== */
+
+body[data-page="profile"] .profile-label {
+    font-weight: 600 !important;
+}
+
+/* =====================================
+   PROFILE - ENGLISH FIELD LABELS
+===================================== */
+
+body[data-page="profile"] .profile-label {
+    display: block;
     color: #264DC6;
-    font-size: 20px;
+    font-weight: 600 !important;
+}
+
+/* รูปแบบหัวข้อภาษาอังกฤษ */
+
+body[data-page="profile"] .profile-label::before {
+    display: block;
+    color: #FF5500;
+    font-family: "Kanit", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
     margin-bottom: 5px;
 }
 
-.profile-book-info p {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 6px;
+/* ชื่อ-นามสกุล */
+
+body[data-page="profile"] 
+.profile-field:nth-child(1) .profile-label::before {
+    content: "FULL NAME";
 }
 
-.profile-card-footer {
+/* อีเมล */
+
+body[data-page="profile"] 
+.profile-field:nth-child(2) .profile-label::before {
+    content: "EMAIL";
+}
+
+/* ชื่อผู้ใช้ */
+
+body[data-page="profile"] 
+.profile-field:nth-child(3) .profile-label::before {
+    content: "USERNAME";
+}
+
+/* ประเภทสมาชิก */
+
+body[data-page="profile"] 
+.profile-field:nth-child(4) .profile-label::before {
+    content: "MEMBER TYPE";
+}
+
+/* วันที่สมัครสมาชิก */
+
+body[data-page="profile"] 
+.profile-field:nth-child(5) .profile-label::before {
+    content: "REGISTRATION DATE";
+}
+
+/* สถานะบัญชี */
+
+body[data-page="profile"] 
+.profile-field:nth-child(6) .profile-label::before {
+    content: "ACCOUNT STATUS";
+}
+
+/* =====================================
+   SEVENBOOK - PROFILE AVATAR UPLOAD
+===================================== */
+
+body[data-page="profile"] .profile-avatar {
+    position: relative;
     display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 12px;
+
+    background: #A2DAF9;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+
+    overflow: visible !important;
+    box-sizing: border-box;
 }
 
-.profile-empty {
-    text-align: center;
-    padding: 35px 15px;
-    color: #777;
+/* ไอคอนผู้ใช้เริ่มต้น */
+
+body[data-page="profile"] #defaultAvatar {
+    font-size: 48px;
+    color: #264DC6;
 }
 
-.profile-empty i {
+/* รูปโปรไฟล์ที่อัปโหลด */
+
+body[data-page="profile"] #profileAvatarImage {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ซ่อนองค์ประกอบที่ยังไม่ใช้งาน */
+
+body[data-page="profile"] .profile-avatar [hidden] {
+    display: none !important;
+}
+
+/* ปุ่มกล้อง */
+
+body[data-page="profile"] .avatar-upload-btn {
+    position: absolute;
+
+    right: -5px;
+    bottom: -5px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FFC41D;
+    color: #264DC6;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    cursor: pointer;
+    z-index: 10;
+
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+body[data-page="profile"] .avatar-upload-btn i {
+    font-size: 16px;
+    color: #264DC6;
+}
+
+/* เมื่อเอาเมาส์ชี้ปุ่มกล้อง */
+
+body[data-page="profile"] .avatar-upload-btn:hover {
+    background: #FF5500;
+    transform: scale(1.08);
+}
+
+body[data-page="profile"] .avatar-upload-btn:hover i {
+    color: #FFFFFF;
+}
+
+/* ข้อความเปลี่ยนรูปโปรไฟล์ */
+
+body[data-page="profile"] .avatar-upload-text {
     display: block;
-    font-size: 45px;
+
+    margin: 8px auto 20px;
+
+    color: #A2DAF9;
+
+    font-family: "Kanit", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    text-align: center;
+    cursor: pointer;
+}
+
+body[data-page="profile"] .avatar-upload-text:hover {
+    color: #FFC41D;
+}
+
+/* ข้อความแจ้งเตือน */
+
+body[data-page="profile"] .avatar-message {
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 5px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+body[data-page="profile"] .avatar-message:empty {
+    display: none;
+}
+
+/* =====================================
+   AVATAR UPLOAD MESSAGE
+===================================== */
+
+body[data-page="profile"] .avatar-message {
+    font-family: "Kanit", sans-serif;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+body[data-page="profile"] .avatar-message.info {
+    background: #A2DAF9;
     color: #264DC6;
-    margin-bottom: 15px;
 }
 
-.profile-empty h3 {
-    color: #264DC6;
-    margin-bottom: 10px;
+body[data-page="profile"] .avatar-message.success {
+    background: #DCFCE7;
+    color: #166534;
 }
 
-/* Responsive */
-
-@media (max-width: 992px) {
-    .profile-layout {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 20px;
-    }
-
-    .profile-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
+body[data-page="profile"] .avatar-message.error {
+    background: #FEE2E2;
+    color: #B91C1C;
 }
 
-@media (max-width: 768px) {
-    .profile-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-sidebar {
-        position: static;
-    }
-
-    .profile-fields {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-welcome {
-        padding: 22px;
-    }
-
-    .profile-welcome h2 {
-        font-size: 24px;
-    }
-
-    .profile-welcome > i {
-        font-size: 40px;
-    }
-
-    .profile-card {
-        padding: 20px;
-    }
-
-    .profile-book-row {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .profile-book-row > a {
-        width: 100%;
-        text-align: center;
-    }
-
-    .profile-card-footer {
-        flex-direction: column;
-    }
-
-    .profile-card-footer a {
-        text-align: center;
-    }
+body[data-page="profile"] .avatar-message:empty,
+body[data-page="profile"] .avatar-message[hidden] {
+    display: none !important;
 }

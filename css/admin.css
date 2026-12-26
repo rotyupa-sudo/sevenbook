@@ -1991,3 +1991,1938 @@ button:disabled {
     }
 
 }
+
+/* =====================================
+   MEMBER STATISTICS
+   SAME STYLE AS DASHBOARD
+===================================== */
+
+/* จัดการ์ดสถิติให้อยู่ในแถวเดียวกัน */
+
+.member-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* จัดข้อความให้อยู่กึ่งกลาง */
+
+.member-admin-stats .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    height: auto;
+    min-height: 180px;
+    padding: 25px;
+    gap: 12px;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* ซ่อนไอคอน */
+
+.member-admin-stats .stat-card i {
+    display: none !important;
+}
+
+/* หัวข้อภาษาไทย */
+
+.member-admin-stats .stat-card p {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ตัวเลขสถิติ */
+
+.member-admin-stats .stat-card h2 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* ข้อความด้านล่าง */
+
+.member-admin-stats .stat-card span {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* การ์ดสีฟ้า */
+
+.member-admin-stats .stat-sky {
+    background: #A2DAF9;
+    color: #264DC6;
+}
+
+/* การ์ดสีเหลือง */
+
+.member-admin-stats .stat-yellow {
+    background: #FFC41D;
+    color: #264DC6;
+}
+
+/* การ์ดสีส้ม */
+
+.member-admin-stats .stat-orange {
+    background: #FF5500;
+    color: #FFFFFF;
+}
+
+/* ให้ข้อความใช้สีตามการ์ด */
+
+.member-admin-stats .stat-card p,
+.member-admin-stats .stat-card h2,
+.member-admin-stats .stat-card span {
+    color: inherit;
+}
+
+/* รองรับหน้าจอมือถือ */
+
+@media (max-width: 768px) {
+
+    .member-admin-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .member-admin-stats .stat-card {
+        min-height: 160px;
+    }
+
+}
+
+/* =====================================
+   ADMIN BOOKS
+   SAME STYLE AS DASHBOARD
+===================================== */
+
+/* ลบแบนเนอร์ระบบจัดการหนังสือ */
+
+body[data-admin-page="books"] .admin-welcome {
+    display: none !important;
+}
+
+/* จัดรูปแบบการ์ดสถิติ */
+
+body[data-admin-page="books"] .stat-card {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+
+    padding: 25px;
+    gap: 12px;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* ลบไอคอนบนการ์ด */
+
+body[data-admin-page="books"] .stat-card i {
+    display: none !important;
+}
+
+/* หัวข้อสถิติ */
+
+body[data-admin-page="books"] .stat-card p {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: inherit;
+}
+
+/* ตัวเลขสถิติ */
+
+body[data-admin-page="books"] .stat-card h2 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: inherit;
+}
+
+/* ข้อความรายละเอียดด้านล่าง */
+
+body[data-admin-page="books"] .stat-card span {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+    color: inherit;
+}
+
+/* การ์ดสีฟ้า */
+
+body[data-admin-page="books"] .stat-sky {
+    background: #A2DAF9;
+    color: #264DC6;
+}
+
+/* การ์ดสีเหลือง */
+
+body[data-admin-page="books"] .stat-yellow {
+    background: #FFC41D;
+    color: #264DC6;
+}
+
+/* การ์ดสีส้ม */
+
+body[data-admin-page="books"] .stat-orange {
+    background: #FF5500;
+    color: #FFFFFF;
+}
+
+/* การ์ดสีน้ำเงิน */
+
+body[data-admin-page="books"] .stat-blue {
+    background: #264DC6;
+    color: #FFFFFF;
+}
+
+/* รองรับหน้าจอมือถือ */
+
+@media (max-width: 768px) {
+
+    body[data-admin-page="books"] .stat-card {
+        min-height: 160px;
+        padding: 20px;
+    }
+
+}
+
+/* =====================================
+   ADMIN BORROWED
+   SAME STYLE AS DASHBOARD
+===================================== */
+
+/* ลบแบนเนอร์สีฟ้า */
+
+body[data-admin-page="borrowed"] .admin-welcome {
+    display: none !important;
+}
+
+/* จัดรูปแบบการ์ดสถิติ */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    width: 100%;
+    min-height: 180px;
+    height: auto;
+
+    padding: 25px;
+    gap: 12px;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+
+    border: none;
+    box-shadow: none;
+}
+
+/* ลบไอคอนและกรอบไอคอน */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) i,
+
+body[data-admin-page="borrowed"] :is(.stat-icon, .mini-stat-icon, .borrowed-stat-icon) {
+    display: none !important;
+}
+
+/* การ์ดใบที่ 1 สีฟ้า */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card):nth-child(1) {
+    background: #A2DAF9;
+    color: #264DC6;
+}
+
+/* การ์ดใบที่ 2 สีเหลือง */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card):nth-child(2) {
+    background: #FFC41D;
+    color: #264DC6;
+}
+
+/* การ์ดใบที่ 3 สีส้ม */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card):nth-child(3) {
+    background: #FF5500;
+    color: #FFFFFF;
+}
+
+/* หัวข้อสถิติ */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) p {
+
+    font-size: 16px;
+    font-weight: 600;
+    color: inherit;
+    margin: 0;
+}
+
+/* ตัวเลขสถิติ */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) h2 {
+
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+    margin: 16px 0;
+}
+
+/* ข้อความรายละเอียด */
+
+body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) span {
+
+    font-size: 13px;
+    font-weight: 400;
+    color: inherit;
+    margin: 0;
+}
+
+/* รองรับหน้าจอมือถือ */
+
+@media (max-width: 768px) {
+
+    body[data-admin-page="borrowed"] :is(.stat-card, .mini-stat-card, .borrowed-stat-card) {
+        min-height: 160px;
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   SEVENBOOK ADMIN BORROWED
+   CLASSIC DASHBOARD STYLE
+========================================= */
+
+body[data-admin-page="borrowed"] {
+    background: #FAF8EB;
+    font-family: "Kanit", sans-serif;
+}
+
+/* Main Content */
+
+body[data-admin-page="borrowed"] .borrowed-main {
+    background: #FAF8EB;
+}
+
+/* ซ่อนแบนเนอร์เดิม */
+
+body[data-admin-page="borrowed"] .borrowed-banner {
+    display: none !important;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+body[data-admin-page="borrowed"] .borrowed-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 0;
+    margin-bottom: 26px;
+
+}
+
+/* การ์ดสถิติ */
+
+body[data-admin-page="borrowed"] .borrowed-stats .stat-card {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    width: 100%;
+    min-height: 180px;
+
+    padding: 25px;
+
+    gap: 16px;
+
+    border: none;
+    border-radius: 16px;
+
+    box-shadow: none;
+
+    box-sizing: border-box;
+
+}
+
+/* ลบไอคอน */
+
+body[data-admin-page="borrowed"] .stat-card i {
+    display: none !important;
+}
+
+/* การ์ดสีฟ้า */
+
+body[data-admin-page="borrowed"] .stat-sky {
+
+    background: #A2DAF9;
+
+    color: #264DC6;
+
+}
+
+/* การ์ดสีเหลือง */
+
+body[data-admin-page="borrowed"] .stat-yellow {
+
+    background: #FFC41D;
+
+    color: #264DC6;
+
+}
+
+/* การ์ดสีส้ม */
+
+body[data-admin-page="borrowed"] .stat-orange {
+
+    background: #FF5500;
+
+    color: #FFFFFF;
+
+}
+
+/* หัวข้อสถิติ */
+
+body[data-admin-page="borrowed"] .stat-card p {
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: inherit;
+
+    margin: 0;
+
+}
+
+/* ตัวเลขสถิติ */
+
+body[data-admin-page="borrowed"] .stat-card h2 {
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    color: inherit;
+
+    margin: 0;
+
+}
+
+/* รายละเอียดสถิติ */
+
+body[data-admin-page="borrowed"] .stat-card span {
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    color: inherit;
+
+    margin: 0;
+
+}
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+body[data-admin-page="borrowed"] .borrowed-table-card {
+
+    background: #FFFFFF;
+
+    border: 1px solid #E5E7EB;
+
+    border-radius: 18px;
+
+    padding: 26px;
+
+    margin-top: 0;
+
+}
+
+/* หัวข้อภาษาอังกฤษสีส้ม */
+
+body[data-admin-page="borrowed"] .borrowed-eyebrow {
+
+    display: block;
+
+    color: #FF5500;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 10px;
+
+}
+
+/* หัวข้อตาราง */
+
+body[data-admin-page="borrowed"] .admin-card-heading h2 {
+
+    color: #264DC6;
+
+    font-size: 23px;
+
+    font-weight: 600;
+
+    margin: 0 0 6px;
+
+}
+
+/* ปุ่มรีเฟรชสีส้ม */
+
+body[data-admin-page="borrowed"] .borrowed-refresh {
+
+    background: #FF5500;
+
+    color: #FFFFFF;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 12px 22px;
+
+    font-family: inherit;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-refresh:hover {
+
+    background: #E64D00;
+
+}
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+body[data-admin-page="borrowed"] .borrowed-filters {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin: 24px 0;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-search {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-search input {
+
+    width: 100%;
+
+    font-family: inherit;
+
+}
+
+body[data-admin-page="borrowed"] #borrowedFilter {
+
+    min-width: 180px;
+
+    font-family: inherit;
+
+    color: #264DC6;
+
+}
+
+/* ปุ่มล้างตัวกรอง */
+
+body[data-admin-page="borrowed"] .borrowed-reset {
+
+    background: #FFC41D;
+
+    color: #264DC6;
+
+    border: none;
+
+    border-radius: 30px;
+
+    padding: 12px 22px;
+
+    font-family: inherit;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-reset:hover {
+
+    background: #F2B800;
+
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+body[data-admin-page="borrowed"] .borrowed-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 10px;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 950px;
+
+}
+
+/* หัวตารางสีน้ำเงิน */
+
+body[data-admin-page="borrowed"] .borrowed-table thead th {
+
+    background: #264DC6;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    padding: 18px 14px;
+
+    text-align: center;
+
+}
+
+/* ข้อมูลในตาราง */
+
+body[data-admin-page="borrowed"] .borrowed-table tbody td {
+
+    padding: 16px 14px;
+
+    font-size: 14px;
+
+    border-bottom: 1px solid #E5E7EB;
+
+    vertical-align: middle;
+
+}
+
+/* สลับสีแถว */
+
+body[data-admin-page="borrowed"] .borrowed-table tbody tr:nth-child(even) {
+
+    background: #F7F9FC;
+
+}
+
+body[data-admin-page="borrowed"] .borrowed-table tbody tr:hover {
+
+    background: #EDF4FF;
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+    body[data-admin-page="borrowed"] .borrowed-stats {
+
+        gap: 14px;
+
+    }
+
+    body[data-admin-page="borrowed"] .stat-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    body[data-admin-page="borrowed"] .borrowed-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    body[data-admin-page="borrowed"] .borrowed-stats .stat-card {
+
+        min-height: 150px;
+
+    }
+
+    body[data-admin-page="borrowed"] .borrowed-filters {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    body[data-admin-page="borrowed"] #borrowedFilter {
+
+        width: 100%;
+
+    }
+
+    body[data-admin-page="borrowed"] .borrowed-table-card {
+
+        padding: 18px;
+
+    }
+
+}
+
+/* =========================================
+   SEVENBOOK ADMIN - TRANSACTIONS PAGE
+   CLASSIC DASHBOARD STYLE
+========================================= */
+
+body[data-admin-page="transactions"] {
+    font-family: "Kanit", sans-serif;
+    background: #FAF8EB;
+    color: #264DC6;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.transactions-main {
+    min-width: 0;
+    background: #FAF8EB;
+}
+
+.transactions-main .admin-topbar {
+    margin-bottom: 30px;
+}
+
+.transactions-main .admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.transactions-main .admin-topbar h1 {
+    color: #264DC6;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.transactions-main .admin-topbar p {
+    color: #808080;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+}
+
+
+/* =========================================
+   ADMIN ACCOUNT
+========================================= */
+
+.transactions-main .admin-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 16px;
+}
+
+.transactions-main .admin-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #A2DAF9;
+    color: #264DC6;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.transactions-main .admin-account strong {
+    display: block;
+    color: #264DC6;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.transactions-main .admin-account span {
+    display: block;
+    color: #808080;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   REMOVE OLD BANNER
+========================================= */
+
+.transactions-main .borrowed-banner {
+    display: none !important;
+}
+
+.transactions-main .borrowed-content {
+    padding: 0;
+    margin: 0;
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.transactions-main .transaction-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 22px;
+
+    margin: 0 0 28px;
+}
+
+
+/* =========================================
+   STATISTICS CARD
+========================================= */
+
+.transactions-main .transaction-stats .stat-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    min-height: 185px;
+
+    padding: 25px 18px;
+
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 16px;
+
+    box-shadow: none;
+
+    gap: 15px;
+}
+
+
+/* ลบไอคอน */
+
+.transactions-main .transaction-stats .stat-card i,
+.transactions-main .transaction-stats .borrowed-stat-icon {
+    display: none !important;
+}
+
+
+/* หัวข้อภาษาไทย */
+
+.transactions-main .transaction-stats .stat-card p {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    color: inherit;
+}
+
+
+/* ตัวเลขสถิติ */
+
+.transactions-main .transaction-stats .stat-card h2 {
+    margin: 0;
+
+    font-size: 42px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    color: inherit;
+}
+
+
+/* ข้อความรายละเอียด */
+
+.transactions-main .transaction-stats .stat-card span {
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    color: inherit;
+}
+
+
+/* =========================================
+   CARD COLORS
+========================================= */
+
+/* สีฟ้า */
+
+.transactions-main .transaction-stats .stat-sky {
+    background: #A2DAF9;
+    color: #264DC6;
+}
+
+
+/* สีเหลือง */
+
+.transactions-main .transaction-stats .stat-yellow {
+    background: #FFC41D;
+    color: #264DC6;
+}
+
+
+/* สีส้ม */
+
+.transactions-main .transaction-stats .stat-orange {
+    background: #FF5500;
+    color: #FFFFFF;
+}
+
+
+/* สีน้ำเงิน */
+
+.transactions-main .transaction-stats .stat-blue {
+    background: #264DC6;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   TABLE CARD
+========================================= */
+
+.transactions-main .borrowed-table-card {
+    background: #FFFFFF;
+
+    padding: 28px;
+
+    margin: 0;
+
+    border: 1px solid #E3E6EB;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(38, 77, 198, 0.03);
+}
+
+
+/* =========================================
+   TABLE HEADING
+========================================= */
+
+.transactions-main .borrowed-section-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+.transactions-main .transaction-eyebrow {
+    display: block;
+
+    color: #FF5500;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 10px;
+}
+
+.transactions-main .borrowed-section-heading h2 {
+    color: #264DC6;
+
+    font-size: 24px;
+    font-weight: 600;
+
+    margin: 0 0 6px;
+}
+
+.transactions-main .borrowed-section-heading p {
+    color: #808080;
+
+    font-size: 14px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.transactions-main .transaction-actions {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.transactions-main .borrowed-refresh,
+.transactions-main .transaction-export {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 50px;
+
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+
+/* ปุ่มรีเฟรช */
+
+.transactions-main .borrowed-refresh {
+    background: #264DC6;
+}
+
+.transactions-main .borrowed-refresh:hover {
+    background: #1B3BA5;
+}
+
+
+/* ปุ่มส่งออก CSV */
+
+.transactions-main .transaction-export {
+    background: #FF5500;
+}
+
+.transactions-main .transaction-export:hover {
+    background: #E64C00;
+}
+
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+.transactions-main .borrowed-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 200px;
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.transactions-main .borrowed-search {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 50px;
+
+    padding: 0 16px;
+
+    background: #F7F9FC;
+
+    border: 1px solid #DCE1E8;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+.transactions-main .borrowed-search i {
+    color: #264DC6;
+
+    font-size: 17px;
+}
+
+.transactions-main .borrowed-search input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: #264DC6;
+}
+
+.transactions-main .borrowed-filters select {
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 10px 16px;
+
+    border: 1px solid #DCE1E8;
+    border-radius: 10px;
+
+    background: #FFFFFF;
+
+    color: #264DC6;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   DATE FILTERS
+========================================= */
+
+.transactions-main .transaction-date-filters {
+    display: flex;
+
+    align-items: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+.transactions-main .transaction-date-field {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 180px;
+
+    gap: 8px;
+}
+
+.transactions-main .transaction-date-field label {
+    color: #264DC6;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.transactions-main .transaction-date-field input {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #DCE1E8;
+    border-radius: 10px;
+
+    background: #F7F9FC;
+
+    color: #264DC6;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+
+/* ปุ่มล้างตัวกรอง */
+
+.transactions-main .borrowed-reset {
+    min-height: 48px;
+
+    padding: 10px 22px;
+
+    background: #FFC41D;
+
+    color: #264DC6;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.transactions-main .borrowed-reset:hover {
+    background: #F0B600;
+}
+
+
+/* =========================================
+   TRANSACTIONS TABLE
+========================================= */
+
+.transactions-main .borrowed-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid #E3E6EB;
+    border-radius: 10px;
+}
+
+.transactions-main .transaction-table {
+    width: 100%;
+
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+    background: #FFFFFF;
+
+    font-size: 14px;
+}
+
+
+/* หัวตารางสีน้ำเงิน */
+
+.transactions-main .transaction-table thead {
+    background: #264DC6;
+}
+
+.transactions-main .transaction-table thead th {
+    padding: 18px 16px;
+
+    background: #264DC6;
+
+    color: #FFFFFF;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    white-space: nowrap;
+}
+
+
+/* ข้อมูลในตาราง */
+
+.transactions-main .transaction-table tbody td {
+    padding: 18px 16px;
+
+    color: #333333;
+
+    border-bottom: 1px solid #E8EBEF;
+
+    vertical-align: middle;
+}
+
+
+/* สลับสีแถว */
+
+.transactions-main .transaction-table tbody tr:nth-child(even) {
+    background: #F7F9FC;
+}
+
+.transactions-main .transaction-table tbody tr:hover {
+    background: #EDF3FF;
+}
+
+
+/* รูปปกหนังสือ */
+
+.transactions-main .transaction-table tbody img {
+    width: 48px;
+    height: 64px;
+
+    object-fit: contain;
+
+    background: #FAF8EB;
+
+    border-radius: 5px;
+}
+
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.transactions-main .transaction-pagination {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 28px;
+}
+
+.transactions-main .transaction-pagination button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    background: #264DC6;
+
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.transactions-main .transaction-pagination button:hover {
+    background: #1B3BA5;
+}
+
+.transactions-main .transaction-pagination button:disabled {
+    background: #E3E6EB;
+
+    color: #999999;
+
+    cursor: not-allowed;
+}
+
+.transactions-main #pageInfo {
+    color: #264DC6;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.transactions-main .borrowed-footer {
+    margin-top: 28px;
+
+    padding: 20px 0;
+
+    text-align: center;
+
+    color: #808080;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   HIDDEN ELEMENTS
+========================================= */
+
+.transactions-main [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .transactions-main .transaction-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .transactions-main .admin-topbar h1 {
+        font-size: 24px;
+    }
+
+    .transactions-main .transaction-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .transactions-main .transaction-stats .stat-card {
+        min-height: 155px;
+
+        padding: 20px 10px;
+    }
+
+    .transactions-main .transaction-stats .stat-card h2 {
+        font-size: 34px;
+    }
+
+    .transactions-main .transaction-stats .stat-card p {
+        font-size: 14px;
+    }
+
+    .transactions-main .transaction-stats .stat-card span {
+        font-size: 11px;
+    }
+
+    .transactions-main .borrowed-table-card {
+        padding: 18px;
+    }
+
+    .transactions-main .borrowed-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-main .transaction-date-filters {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .transactions-main .transaction-date-field {
+        width: 100%;
+
+        min-width: 0;
+    }
+
+    .transactions-main .admin-account {
+        padding: 10px;
+    }
+
+    .transactions-main .admin-account strong,
+    .transactions-main .admin-account span {
+        display: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .transactions-main .transaction-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-main .transaction-pagination {
+        gap: 8px;
+    }
+
+    .transactions-main .transaction-pagination button {
+        padding: 8px 12px;
+    }
+
+}
+
+/* ซ่อนปุ่มส่งออก CSV */
+
+.transactions-main #exportBtn {
+    display: none !important;
+}
+
+
+/* เปลี่ยนปุ่มรีเฟรชเป็นสีส้ม */
+
+.transactions-main #refreshBtn {
+    background: #FF5500 !important;
+    color: #FFFFFF !important;
+    border: none;
+}
+
+
+/* สีเมื่อเอาเมาส์ชี้ */
+
+.transactions-main #refreshBtn:hover {
+    background: #E64C00 !important;
+}
+
+/* ซ่อนแถบแจ้งเตือนสำเร็จในหน้าประวัติการยืม–คืน */
+
+.transactions-main #adminMessage.success {
+    display: none !important;
+}
+
+/* =====================================
+   MEMBER MANAGEMENT BORDER STYLE
+===================================== */
+
+/* การ์ดสถิติสมาชิกทั้ง 3 ช่อง */
+body[data-admin-page="members"] .member-admin-stats .stat-card {
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* กล่องรายชื่อสมาชิกทั้งหมด */
+body[data-admin-page="members"] .admin-card {
+    background: #FFFFFF;
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* =====================================
+   BOOK MANAGEMENT BORDER STYLE
+===================================== */
+
+/* การ์ดสถิติหนังสือทั้ง 4 ช่อง */
+body[data-admin-page="books"] .stat-card {
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* กล่องรายการหนังสือทั้งหมด */
+body[data-admin-page="books"] .admin-card {
+    background: #FFFFFF;
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* =====================================
+   BORROWED BOOKS BORDER STYLE
+===================================== */
+
+/* การ์ดสถิติทั้ง 3 ช่อง */
+.borrowed-stats .borrowed-stat,
+.borrowed-main .stat-card,
+body[data-admin-page="borrowed"] .stat-card {
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* กล่องรายการหนังสือที่ถูกยืม */
+.borrowed-table-card,
+body[data-admin-page="borrowed"] .admin-card {
+    background: #FFFFFF;
+    border: 1px solid #264DC6;
+    border-radius: 15px;
+    box-shadow: 6px 6px 0 #FFC41D;
+}
+
+/* =====================================
+   BORROWED BOOKS - STAT CARD BORDER
+===================================== */
+
+article:has(#totalBorrowed),
+article:has(#normalBorrowed),
+article:has(#overdueBorrowed) {
+    border: 1px solid #264DC6 !important;
+    border-radius: 15px !important;
+    box-shadow: 6px 6px 0 #FFC41D !important;
+}
+
+/* =====================================
+   TRANSACTION HISTORY BORDER STYLE
+===================================== */
+
+/* การ์ดสถิติทั้ง 4 ช่อง */
+body[data-admin-page="transactions"] .stat-card,
+body[data-admin-page="transactions"] .transaction-stat,
+body[data-admin-page="transactions"] .transaction-stats > article,
+body[data-admin-page="transactions"] .transactions-stats > article {
+    border: 1px solid #264DC6 !important;
+    border-radius: 15px !important;
+    box-shadow: 6px 6px 0 #FFC41D !important;
+}
+
+/* กล่องประวัติการยืม–คืนทั้งหมด */
+body[data-admin-page="transactions"] .admin-card,
+body[data-admin-page="transactions"] .transaction-table-card,
+body[data-admin-page="transactions"] .transactions-table-card {
+    background: #FFFFFF;
+    border: 1px solid #264DC6 !important;
+    border-radius: 15px !important;
+    box-shadow: 6px 6px 0 #FFC41D !important;
+}
+
+/* ปุ่มเพิ่มหนังสือ */
+body[data-admin-page="books"] .admin-card-heading .admin-btn {
+    background: #FF5500 !important;
+    color: #FFFFFF !important;
+    border-color: #FF5500 !important;
+}
+
+/* เมื่อเลื่อนเมาส์ไปที่ปุ่ม */
+body[data-admin-page="books"] .admin-card-heading .admin-btn:hover {
+    background: #E64D00 !important;
+    border-color: #E64D00 !important;
+}
+
+/* ========================================
+   STANDARD ADMIN SIDEBAR
+   ใช้รูปแบบเดียวกันทุกหน้า
+======================================== */
+
+:root {
+    --admin-sidebar-width: 253px;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--admin-sidebar-width);
+    height: 100vh;
+    padding: 30px 16px 16px;
+    background: #264DC6;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* พื้นที่เนื้อหาหลัก */
+.admin-main {
+    margin-left: var(--admin-sidebar-width);
+    width: calc(100% - var(--admin-sidebar-width));
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* โลโก้ */
+.admin-sidebar .admin-logo,
+.admin-sidebar .admin-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 48px;
+}
+
+.admin-sidebar .admin-logo img,
+.admin-sidebar .admin-brand img {
+    width: 185px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ADMIN PANEL */
+.admin-sidebar .admin-panel-label,
+.admin-sidebar .admin-brand span {
+    color: #A2DAF9;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: left;
+    padding-left: 14px;
+    margin: 0 0 18px;
+}
+
+/* เมนูทั้งหมด */
+.admin-sidebar .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* รายการเมนู */
+.admin-sidebar .admin-nav a,
+.admin-sidebar .admin-nav button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 53px;
+    padding: 14px 16px;
+    margin: 0;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: #FFFFFF;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.2s ease;
+}
+
+/* ไอคอนเมนู */
+.admin-sidebar .admin-nav i {
+    width: 22px;
+    font-size: 19px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* เมนูที่กำลังใช้งาน */
+.admin-sidebar .admin-nav a.active {
+    background: #FFFFFF;
+    color: #264DC6;
+    font-weight: 600;
+}
+
+/* Hover */
+.admin-sidebar .admin-nav a:not(.active):hover,
+.admin-sidebar .admin-nav button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* เส้นแบ่งเมนู */
+.admin-sidebar .admin-nav-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 20px 0;
+    flex-shrink: 0;
+}
+
+/* Footer */
+.admin-sidebar .sidebar-footer,
+.admin-sidebar .admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    padding-bottom: 0;
+    text-align: center;
+    color: #A2DAF9;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =========================================
+   STANDARD SIDEBAR - ALL ADMIN PAGES
+========================================= */
+
+:root {
+    --admin-sidebar-width: 270px;
+}
+
+/* ขนาด Sidebar */
+.admin-layout .admin-sidebar {
+    width: 270px !important;
+    padding: 32px 17px 20px !important;
+    box-sizing: border-box;
+    background: #264DC6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ขนาดพื้นที่เนื้อหา สำหรับหน้าจอคอมพิวเตอร์ */
+@media (min-width: 1025px) {
+    .admin-layout .admin-main {
+        margin-left: 270px !important;
+        width: calc(100% - 270px) !important;
+    }
+}
+
+/* โลโก้ */
+.admin-sidebar .admin-logo,
+.admin-sidebar .admin-brand {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center;
+}
+
+.admin-sidebar .admin-logo img,
+.admin-sidebar .admin-brand img {
+    width: 190px !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto !important;
+}
+
+/* ADMIN PANEL */
+.admin-sidebar .admin-panel-label,
+.admin-sidebar .admin-brand span {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 55px 0 40px !important;
+    padding: 0 15px !important;
+    color: #A2DAF9;
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
+/* ระยะห่างระหว่างเมนู */
+.admin-sidebar .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ขนาดเมนู */
+.admin-sidebar .admin-nav a,
+.admin-sidebar .admin-nav button {
+    display: flex;
+    align-items: center;
+    gap: 16px !important;
+    width: 100%;
+    height: 57px !important;
+    min-height: 57px !important;
+    padding: 0 17px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px !important;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+/* ขนาดไอคอน */
+.admin-sidebar .admin-nav i {
+    width: 24px !important;
+    font-size: 21px !important;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* เมนูที่เลือก */
+.admin-sidebar .admin-nav a.active {
+    background: #FFFFFF !important;
+    color: #264DC6 !important;
+    font-weight: 600;
+}
+
+/* เส้นแบ่งเมนู */
+.admin-sidebar .admin-nav-divider {
+    height: 1px;
+    width: 100%;
+    margin: 22px 0 !important;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Footer */
+.admin-sidebar .sidebar-footer,
+.admin-sidebar .admin-sidebar-footer {
+    margin-top: auto !important;
+    padding-top: 30px;
+    padding-bottom: 0 !important;
+    text-align: center;
+    font-size: 12px !important;
+    color: #A2DAF9;
+}

@@ -1,4 +1,3 @@
-
 import { supabase } from "./supabase.js";
 
 // =====================================
@@ -9,16 +8,10 @@ const avatarImage =
     document.getElementById("profileAvatarImage");
 
 const avatarIcon =
-    document.getElementById("profileAvatarIcon");
+    document.getElementById("defaultAvatar");
 
 const avatarInput =
     document.getElementById("avatarInput");
-
-const changeAvatarBtn =
-    document.getElementById("changeAvatarBtn");
-
-const uploadAvatarBtn =
-    document.getElementById("uploadAvatarBtn");
 
 const avatarMessage =
     document.getElementById("avatarMessage");
@@ -28,9 +21,8 @@ const BUCKET_NAME = "avatars";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 let currentUser = null;
-
 let currentAvatarPath = null;
-
+let currentImageUrl = null;
 let uploading = false;
 
 // =====================================
@@ -42,39 +34,95 @@ function showMessage(message, type = "info") {
     avatarMessage.textContent = message;
 
     avatarMessage.className =
-        `profile-avatar-message ${type}`;
+        `avatar-message ${type}`;
 
     avatarMessage.hidden = false;
 
 }
 
 // =====================================
-// แสดงรูปโปรไฟล์
+// อัปเดตรูปโปรไฟล์บน Navbar
 // =====================================
 
-function displayAvatar(path) {
+function updateNavbarAvatar() {
+
+    window.dispatchEvent(
+        new Event("avatarUpdated")
+    );
+
+}
+
+// =====================================
+// แสดงไอคอนเริ่มต้น
+// =====================================
+
+function showDefaultAvatar() {
+
+    if (currentImageUrl) {
+
+        URL.revokeObjectURL(currentImageUrl);
+
+        currentImageUrl = null;
+
+    }
+
+    avatarImage.hidden = true;
+
+    avatarIcon.hidden = false;
+
+    avatarImage.removeAttribute("src");
+
+}
+
+// =====================================
+// แสดงรูปโปรไฟล์จากไฟล์
+// =====================================
+
+function showAvatarFile(file) {
+
+    if (currentImageUrl) {
+
+        URL.revokeObjectURL(currentImageUrl);
+
+    }
+
+    currentImageUrl = URL.createObjectURL(file);
+
+    avatarImage.src = currentImageUrl;
+
+    avatarImage.hidden = false;
+
+    avatarIcon.hidden = true;
+
+}
+
+// =====================================
+// โหลดรูปโปรไฟล์จาก Supabase Storage
+// รองรับ Private Bucket
+// =====================================
+
+async function displayAvatar(path) {
 
     if (!path) {
 
-        avatarImage.hidden = true;
-
-        avatarIcon.hidden = false;
-
-        avatarImage.removeAttribute("src");
+        showDefaultAvatar();
 
         return;
 
     }
 
-    const { data } = supabase.storage
-        .from(BUCKET_NAME)
-        .getPublicUrl(path);
+    const { data, error } =
+        await supabase.storage
+            .from(BUCKET_NAME)
+            .download(path);
 
-    avatarImage.src = data.publicUrl;
+    if (error) {
 
-    avatarImage.hidden = false;
+        throw error;
 
-    avatarIcon.hidden = true;
+    }
+
+    showAvatarFile(data);
 
 }
 
@@ -84,9 +132,7 @@ function displayAvatar(path) {
 
 avatarImage.addEventListener("error", () => {
 
-    avatarImage.hidden = true;
-
-    avatarIcon.hidden = false;
+    showDefaultAvatar();
 
     showMessage(
         "ไม่สามารถแสดงรูปโปรไฟล์ได้",
@@ -94,28 +140,6 @@ avatarImage.addEventListener("error", () => {
     );
 
 });
-
-// =====================================
-// เปิดหน้าต่างเลือกรูป
-// =====================================
-
-function openFilePicker() {
-
-    if (uploading || !currentUser) return;
-
-    avatarInput.click();
-
-}
-
-changeAvatarBtn.addEventListener(
-    "click",
-    openFilePicker
-);
-
-uploadAvatarBtn.addEventListener(
-    "click",
-    openFilePicker
-);
 
 // =====================================
 // ตรวจสอบประเภทไฟล์
@@ -126,9 +150,7 @@ function validateFile(file) {
     const allowedTypes = [
 
         "image/jpeg",
-
         "image/png",
-
         "image/webp"
 
     ];
@@ -160,36 +182,62 @@ function validateFile(file) {
 }
 
 // =====================================
+// ตรวจสอบว่าเป็นรูปภาพที่เปิดได้จริง
+// =====================================
+
+async function validateImage(file) {
+
+    const imageUrl = URL.createObjectURL(file);
+
+    try {
+
+        const image = new Image();
+
+        image.src = imageUrl;
+
+        await image.decode();
+
+    } catch {
+
+        throw new Error(
+            "ไฟล์รูปภาพไม่ถูกต้องหรือเสียหาย"
+        );
+
+    } finally {
+
+        URL.revokeObjectURL(imageUrl);
+
+    }
+
+}
+
+// =====================================
 // อัปโหลดรูปโปรไฟล์
 // =====================================
 
 async function uploadAvatar(file) {
 
-    if (uploading || !currentUser) return;
+    if (uploading || !currentUser) {
+
+        return;
+
+    }
 
     let newPath = null;
-
     let fileUploaded = false;
-
     let profileSaved = false;
+
+    uploading = true;
+
+    avatarInput.disabled = true;
 
     try {
 
+        // ตรวจสอบไฟล์
+
         validateFile(file);
 
-        uploading = true;
-
-        changeAvatarBtn.disabled = true;
-
-        uploadAvatarBtn.disabled = true;
-
-        uploadAvatarBtn.innerHTML = `
-
-            <i class="fa-solid fa-spinner fa-spin"></i>
-
-            กำลังอัปโหลด...
-
-        `;
+        await validateImage(file);
 
         showMessage(
             "กำลังอัปโหลดรูปโปรไฟล์..."
@@ -200,9 +248,7 @@ async function uploadAvatar(file) {
         const extensions = {
 
             "image/jpeg": "jpg",
-
             "image/png": "png",
-
             "image/webp": "webp"
 
         };
@@ -210,7 +256,7 @@ async function uploadAvatar(file) {
         const extension =
             extensions[file.type];
 
-        // ตั้งชื่อไฟล์ใหม่ไม่ให้ซ้ำกัน
+        // ตั้งชื่อไฟล์ไม่ให้ซ้ำกัน
 
         const fileName =
             `${crypto.randomUUID()}.${extension}`;
@@ -265,9 +311,15 @@ async function uploadAvatar(file) {
 
         currentAvatarPath = newPath;
 
-        // แสดงรูปใหม่
+        // แสดงรูปใหม่ในหน้าโปรไฟล์ทันที
 
-        displayAvatar(newPath);
+        showAvatarFile(file);
+
+        // =====================================
+        // อัปเดตรูปโปรไฟล์บน Navbar ทันที
+        // =====================================
+
+        updateNavbarAvatar();
 
         // ลบรูปเก่าของสมาชิก
 
@@ -293,19 +345,18 @@ async function uploadAvatar(file) {
         }
 
         showMessage(
-
-            "บันทึกรูปโปรไฟล์สำเร็จ",
-
+            "เปลี่ยนรูปโปรไฟล์สำเร็จ",
             "success"
-
         );
 
     } catch (error) {
 
-        console.error(error);
+        console.error(
+            "Avatar upload error:",
+            error
+        );
 
-        // ลบไฟล์ใหม่หากอัปโหลดสำเร็จ
-        // แต่ยังบันทึกข้อมูลโปรไฟล์ไม่สำเร็จ
+        // ลบไฟล์ใหม่หากบันทึกข้อมูลไม่สำเร็จ
 
         if (
             newPath &&
@@ -313,9 +364,24 @@ async function uploadAvatar(file) {
             !profileSaved
         ) {
 
-            await supabase.storage
-                .from(BUCKET_NAME)
-                .remove([newPath]);
+            try {
+
+                const { error: removeError } =
+                    await supabase.storage
+                        .from(BUCKET_NAME)
+                        .remove([newPath]);
+
+                if (removeError) {
+
+                    console.warn(removeError);
+
+                }
+
+            } catch (removeError) {
+
+                console.warn(removeError);
+
+            }
 
         }
 
@@ -332,19 +398,9 @@ async function uploadAvatar(file) {
 
         uploading = false;
 
-        changeAvatarBtn.disabled = false;
-
-        uploadAvatarBtn.disabled = false;
+        avatarInput.disabled = false;
 
         avatarInput.value = "";
-
-        uploadAvatarBtn.innerHTML = `
-
-            <i class="fa-solid fa-image"></i>
-
-            เปลี่ยนรูปโปรไฟล์
-
-        `;
 
     }
 
@@ -360,7 +416,24 @@ avatarInput.addEventListener(
 
         const file = event.target.files[0];
 
-        if (!file) return;
+        if (!file) {
+
+            return;
+
+        }
+
+        if (!currentUser) {
+
+            showMessage(
+                "กรุณาเข้าสู่ระบบก่อน",
+                "error"
+            );
+
+            avatarInput.value = "";
+
+            return;
+
+        }
 
         await uploadAvatar(file);
 
@@ -373,9 +446,7 @@ avatarInput.addEventListener(
 
 async function initAvatar() {
 
-    changeAvatarBtn.disabled = true;
-
-    uploadAvatarBtn.disabled = true;
+    avatarInput.disabled = true;
 
     try {
 
@@ -422,15 +493,18 @@ async function initAvatar() {
         currentAvatarPath =
             profile.avatar_url || null;
 
-        displayAvatar(currentAvatarPath);
+        avatarInput.disabled = false;
 
-        changeAvatarBtn.disabled = false;
-
-        uploadAvatarBtn.disabled = false;
+        await displayAvatar(currentAvatarPath);
 
     } catch (error) {
 
-        console.error(error);
+        console.error(
+            "Avatar load error:",
+            error
+        );
+
+        showDefaultAvatar();
 
         showMessage(
 

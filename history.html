@@ -3,7 +3,6 @@
 <html lang="th">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -16,7 +15,6 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
 
 <body data-page="history">
@@ -25,12 +23,12 @@
 
     <main>
 
-        <!-- Page Banner -->
+        <!-- หัวข้อหน้าเว็บไซต์ -->
 
         <section class="page-banner">
 
             <span class="eyebrow">
-                ✦ HISTORY YOUR BOOKS ✦
+                ✦ YOUR READING HISTORY ✦
             </span>
 
             <h1>ประวัติการยืม–คืน</h1>
@@ -39,11 +37,9 @@
 
         <section class="container member-section">
 
-            <!-- แถบค้นหาและตัวกรอง -->
+            <!-- แถบค้นหา -->
 
             <div class="history-toolbar">
-
-                <!-- ช่องค้นหา -->
 
                 <div class="history-search">
 
@@ -56,36 +52,24 @@
 
                 </div>
 
-                <!-- Dropdown สถานะ -->
-
                 <div class="history-select">
 
                     <select id="historyStatusFilter"
                             aria-label="สถานะการยืม">
 
-                        <option value="all">
-                            ทุกสถานะ
-                        </option>
+                        <option value="all">ทุกสถานะ</option>
 
-                        <option value="active">
-                            กำลังยืม
-                        </option>
+                        <option value="active">กำลังยืม</option>
 
-                        <option value="returned">
-                            คืนแล้ว
-                        </option>
+                        <option value="returned">คืนแล้ว</option>
 
-                        <option value="overdue">
-                            เกินกำหนด
-                        </option>
+                        <option value="overdue">เกินกำหนด</option>
 
                     </select>
 
                     <i class="fa-solid fa-chevron-down"></i>
 
                 </div>
-
-                <!-- ปุ่มล้างตัวกรอง -->
 
                 <button type="button"
                         id="resetHistoryFilter"
@@ -95,7 +79,7 @@
 
                 </button>
 
-                <!-- ตัวกรองเดิมสำหรับ JavaScript -->
+                <!-- ตัวกรองสำหรับ JavaScript เดิม -->
 
                 <div class="history-filters" hidden>
 
@@ -127,6 +111,42 @@
 
             </div>
 
+            <!-- สรุปจำนวนรายการที่แสดง -->
+
+            <div class="history-summary">
+
+                <div class="history-stat history-stat-blue">
+
+                    <span>ประวัติการยืม</span>
+
+                    <strong>
+                        <span id="historyTotal">–</span> รายการ
+                    </strong>
+
+                </div>
+
+                <div class="history-stat history-stat-yellow">
+
+                    <span>ยังไม่คืน</span>
+
+                    <strong>
+                        <span id="historyActive">–</span> รายการ
+                    </strong>
+
+                </div>
+
+                <div class="history-stat history-stat-orange">
+
+                    <span>คืนแล้ว</span>
+
+                    <strong>
+                        <span id="historyReturned">–</span> รายการ
+                    </strong>
+
+                </div>
+
+            </div>
+
             <!-- ข้อความแจ้งเตือน -->
 
             <div id="memberMessage"
@@ -144,19 +164,12 @@
                     <thead>
 
                         <tr>
-
                             <th>หนังสือ</th>
-
                             <th>วันที่ยืม</th>
-
                             <th>กำหนดคืน</th>
-
                             <th>วันที่คืนจริง</th>
-
                             <th>สถานะการยืม</th>
-
                             <th>สถานะการคืน</th>
-
                         </tr>
 
                     </thead>
@@ -164,11 +177,9 @@
                     <tbody id="historyBody">
 
                         <tr>
-
                             <td colspan="6">
                                 กำลังโหลดข้อมูล...
                             </td>
-
                         </tr>
 
                     </tbody>
@@ -202,8 +213,6 @@
 
     <script type="module" src="js/member.js"></script>
 
-    <!-- เชื่อม Dropdown กับตัวกรองเดิม -->
-
     <script>
 
         const historyStatusFilter =
@@ -215,6 +224,11 @@
         const historySearch =
             document.getElementById("historySearch");
 
+        const historyBody =
+            document.getElementById("historyBody");
+
+        // เปลี่ยนตัวกรองสถานะ
+
         historyStatusFilter.addEventListener("change", function () {
 
             const filterButton = document.querySelector(
@@ -224,6 +238,8 @@
             filterButton?.click();
 
         });
+
+        // ล้างตัวกรอง
 
         resetHistoryFilter.addEventListener("click", function () {
 
@@ -240,6 +256,83 @@
             )?.click();
 
         });
+
+        // นับจำนวนรายการจากตารางที่แสดงจริง
+
+        function updateHistorySummary() {
+
+            const rows = Array.from(
+                historyBody.querySelectorAll("tr")
+            ).filter(row =>
+                row.cells.length >= 6 &&
+                !row.hidden &&
+                getComputedStyle(row).display !== "none"
+            );
+
+            const loading = historyBody.textContent
+                .includes("กำลังโหลด");
+
+            const errorMessage =
+                document.getElementById("memberMessage");
+
+            const hasError =
+                !errorMessage.hidden &&
+                errorMessage.classList.contains("error");
+
+            const total = rows.length;
+
+            const returned = rows.filter(row => {
+
+                const status = row.cells[5];
+
+                return status.textContent.trim() === "คืนแล้ว" ||
+                    status.querySelector(".status-returned");
+
+            }).length;
+
+            const active = rows.filter(row => {
+
+                const status = row.cells[5];
+
+                return status.textContent.trim() === "ยังไม่คืน" ||
+                    status.querySelector(".status-pending");
+
+            }).length;
+
+            document.getElementById("historyTotal")
+                .textContent = loading || hasError ? "–" : total;
+
+            document.getElementById("historyActive")
+                .textContent = loading || hasError ? "–" : active;
+
+            document.getElementById("historyReturned")
+                .textContent = loading || hasError ? "–" : returned;
+
+        }
+
+        // อัปเดตเมื่อ JavaScript โหลดหรือกรองข้อมูลใหม่
+
+        const historyObserver = new MutationObserver(
+            updateHistorySummary
+        );
+
+        historyObserver.observe(historyBody, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true
+        });
+
+        historyObserver.observe(
+            document.getElementById("memberMessage"), {
+                childList: true,
+                attributes: true,
+                characterData: true,
+                subtree: true
+            }
+        );
+
+        updateHistorySummary();
 
     </script>
 

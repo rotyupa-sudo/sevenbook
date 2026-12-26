@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 
@@ -25,56 +24,104 @@
 
     <main>
 
-        <section class="page-banner">
+        <!-- PAGE BANNER -->
+
+        <section class="page-banner profile-page-banner">
 
             <span class="eyebrow">
-                ✦ MY LITTLE LIBRARY ✦
+                ✦ MY PROFILE ✦
             </span>
 
             <h1>บัญชีของฉัน</h1>
 
-            <p>
-                พื้นที่ส่วนตัวของนักอ่านตัวน้อย
-            </p>
-
         </section>
 
-        <section class="container member-section">
+        <section class="container member-section profile-section">
+
+            <!-- ข้อความแจ้งเตือน -->
 
             <div id="memberMessage"
                  class="auth-message"
                  role="status"
-                 hidden></div>
+                 hidden>
+            </div>
 
             <div class="profile-layout">
 
-                <!-- เมนูด้านซ้าย -->
+                <!-- =========================
+                     SIDEBAR
+                ========================== -->
 
                 <aside class="profile-sidebar">
 
-                    <!-- ไอคอนโปรไฟล์สมาชิก -->
+                    <!-- รูปโปรไฟล์ -->
 
                     <div class="profile-avatar">
 
-                        <i class="fa-solid fa-user"></i>
+                        <i class="fa-solid fa-user"
+                           id="defaultAvatar"></i>
+
+                        <img id="profileAvatarImage"
+                             alt="รูปโปรไฟล์ผู้ใช้"
+                             hidden>
+
+                        <!-- ปุ่มกล้อง -->
+
+                        <label for="avatarInput"
+                               class="avatar-upload-btn"
+                               title="เปลี่ยนรูปโปรไฟล์">
+
+                            <i class="fa-solid fa-camera"></i>
+
+                        </label>
+
+                        <!-- ช่องอัปโหลดรูปภาพ -->
+
+                        <input type="file"
+                               id="avatarInput"
+                               accept="image/jpeg,image/png,image/webp"
+                               hidden>
 
                     </div>
 
-                    <h2 id="sidebarName">
-                        นักอ่าน SEVENBOOK
-                    </h2>
+                    <label for="avatarInput"
+                           class="avatar-upload-text">
 
-                    <p id="sidebarUsername">
-                        @member
+                        เปลี่ยนรูปโปรไฟล์
+
+                    </label>
+
+                    <!-- แจ้งสถานะการอัปโหลด -->
+
+                    <p id="avatarMessage"
+                       class="avatar-message"
+                       role="status"
+                       hidden>
                     </p>
 
+                    <!-- ชื่อสมาชิก -->
+
+                    <h2 id="sidebarName">
+                        กำลังโหลด...
+                    </h2>
+
+                    <p id="sidebarUsername">-</p>
+
+                    <!-- ของตกแต่ง -->
+
                     <div class="profile-decoration">
-                        ✦ ✿ ✦
+
+                        <span>✦</span>
+                        <span>✿</span>
+                        <span>✦</span>
+
                     </div>
+
+                    <!-- เมนูด้านซ้าย -->
 
                     <nav class="profile-menu">
 
-                        <a href="profile.html"
+                        <a href="#personalInformation"
                            class="active">
 
                             <i class="fa-solid fa-user"></i>
@@ -107,50 +154,72 @@
 
                         </a>
 
-                        <button type="button"
-                                id="logoutBtn">
-
-                            <i class="fa-solid fa-right-from-bracket"></i>
-
-                            ออกจากระบบ
-
-                        </button>
-
                     </nav>
+
+                    <button type="button"
+        id="profileLogoutBtn"
+        class="profile-logout">
+
+    <i class="fa-solid fa-right-from-bracket"></i>
+
+    ออกจากระบบ
+
+</button>
 
                 </aside>
 
-                <!-- เนื้อหาด้านขวา -->
+                <!-- =========================
+                     MAIN CONTENT
+                ========================== -->
 
-                <div class="profile-main">
+                <div class="profile-content">
 
-                    <div class="profile-welcome">
+                    <!-- แถบต้อนรับ
+                         เก็บ ID สำหรับ member.js -->
 
-                        <div>
+                    <section class="profile-welcome"
+                             hidden>
 
-                            <span>✦ WELCOME BACK ✦</span>
+                        <div class="profile-welcome-text">
 
-                            <h2 id="welcomeName">
-                                สวัสดี นักอ่านตัวน้อย
-                            </h2>
+                            <span class="profile-eyebrow">
+
+                                ✦ WELCOME BACK ✦
+
+                            </span>
+
+                            <h1 id="welcomeName">
+
+                                สวัสดี นักอ่าน
+
+                            </h1>
 
                             <p>
+
                                 วันนี้อยากอ่านนิทานเรื่องอะไรดี?
+
                             </p>
 
                         </div>
 
                         <i class="fa-solid fa-book-open-reader"></i>
 
-                    </div>
+                    </section>
 
-                    <!-- ข้อมูลส่วนตัว -->
+                    <!-- =========================
+                         ข้อมูลส่วนตัว
+                    ========================== -->
 
-                    <div class="profile-card">
+                    <section class="profile-card"
+                             id="personalInformation">
 
                         <div class="profile-card-heading">
 
-                            <span>PERSONAL INFORMATION</span>
+                            <span class="profile-eyebrow">
+
+                                PERSONAL INFORMATION
+
+                            </span>
 
                             <h2>ข้อมูลส่วนตัว</h2>
 
@@ -158,129 +227,166 @@
 
                         <div class="profile-fields">
 
+                            <!-- ชื่อ-นามสกุล -->
+
                             <div class="profile-field">
 
-                                <label>ชื่อ-นามสกุล</label>
+                                <span class="profile-label">
 
-                                <div id="profileName"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    ชื่อ-นามสกุล
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileName">-</div>
 
                             </div>
 
+                            <!-- อีเมล -->
+
                             <div class="profile-field">
 
-                                <label>อีเมล</label>
+                                <span class="profile-label">
 
-                                <div id="profileEmail"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    อีเมล
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileEmail">-</div>
 
                             </div>
 
+                            <!-- ชื่อผู้ใช้ -->
+
                             <div class="profile-field">
 
-                                <label>ชื่อผู้ใช้</label>
+                                <span class="profile-label">
 
-                                <div id="profileUsername"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    ชื่อผู้ใช้
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileUsername">-</div>
 
                             </div>
 
+                            <!-- ประเภทสมาชิก -->
+
                             <div class="profile-field">
 
-                                <label>ประเภทสมาชิก</label>
+                                <span class="profile-label">
 
-                                <div id="profileRole"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    ประเภทสมาชิก
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileRole">-</div>
 
                             </div>
 
+                            <!-- วันที่สมัครสมาชิก -->
+
                             <div class="profile-field">
 
-                                <label>วันที่สมัครสมาชิก</label>
+                                <span class="profile-label">
 
-                                <div id="profileCreated"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    วันที่สมัครสมาชิก
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileCreated">-</div>
 
                             </div>
 
+                            <!-- สถานะบัญชี -->
+
                             <div class="profile-field">
 
-                                <label>สถานะบัญชี</label>
+                                <span class="profile-label">
 
-                                <div id="profileStatus"
-                                     class="profile-value">
-                                    -
-                                </div>
+                                    สถานะบัญชี
+
+                                </span>
+
+                                <div class="profile-value"
+                                     id="profileStatus">-</div>
 
                             </div>
 
                         </div>
 
-                    </div>
+                    </section>
 
-                    <!-- สถิติสมาชิก -->
+                    <!-- =========================
+                         สถิติการยืมหนังสือ
+                         ซ่อนไว้สำหรับ member.js
+                    ========================== -->
 
-                    <div class="member-stats profile-stats">
+                    <section class="profile-stats"
+                             hidden>
 
-                        <div class="member-stat">
+                        <article class="profile-stat">
 
                             <i class="fa-solid fa-book-open"></i>
 
-                            <h2 id="profileTotal">0</h2>
+                            <h2 id="profileTotal">-</h2>
 
                             <p>เคยยืมทั้งหมด</p>
 
-                        </div>
+                        </article>
 
-                        <div class="member-stat">
+                        <article class="profile-stat">
 
                             <i class="fa-solid fa-book"></i>
 
-                            <h2 id="profileActive">0</h2>
+                            <h2 id="profileActive">-</h2>
 
                             <p>กำลังยืม</p>
 
-                        </div>
+                        </article>
 
-                        <div class="member-stat">
+                        <article class="profile-stat">
 
                             <i class="fa-solid fa-circle-check"></i>
 
-                            <h2 id="profileReturned">0</h2>
+                            <h2 id="profileReturned">-</h2>
 
                             <p>คืนแล้ว</p>
 
-                        </div>
+                        </article>
 
-                        <div class="member-stat member-stat-orange">
+                        <article class="profile-stat overdue">
 
                             <i class="fa-solid fa-clock"></i>
 
-                            <h2 id="profileOverdue">0</h2>
+                            <h2 id="profileOverdue">-</h2>
 
                             <p>เกินกำหนด</p>
 
-                        </div>
+                        </article>
 
-                    </div>
+                    </section>
 
-                    <!-- หนังสือที่กำลังยืม -->
+                    <!-- =========================
+                         หนังสือที่กำลังยืม
+                         ซ่อนไว้สำหรับ member.js
+                    ========================== -->
 
-                    <div class="profile-card">
+                    <section class="profile-card"
+                             id="borrowedBooks"
+                             hidden>
 
                         <div class="profile-card-heading">
 
-                            <span>MY BORROWED BOOKS</span>
+                            <span class="profile-eyebrow">
+
+                                MY BORROWED BOOKS
+
+                            </span>
 
                             <h2>หนังสือที่กำลังยืม</h2>
 
@@ -288,21 +394,25 @@
 
                         <div id="profileBooks">
 
-                            <p>กำลังโหลดข้อมูล...</p>
+                            <p class="loading-message">
+
+                                กำลังโหลดรายการหนังสือ...
+
+                            </p>
 
                         </div>
 
                         <div class="profile-card-footer">
 
                             <a href="history.html"
-                               class="btn btn-blue">
+                               class="btn profile-btn-blue">
 
                                 ดูประวัติทั้งหมด
 
                             </a>
 
                             <a href="return.html"
-                               class="btn btn-primary">
+                               class="btn profile-btn-orange">
 
                                 ไปหน้าคืนหนังสือ
 
@@ -310,7 +420,7 @@
 
                         </div>
 
-                    </div>
+                    </section>
 
                 </div>
 
@@ -320,10 +430,24 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <div id="siteFooter"></div>
+
+    <!-- ระบบสมาชิกและ Supabase เดิม -->
 
     <script type="module"
             src="js/member.js"></script>
+
+    <!-- ระบบอัปโหลดรูปโปรไฟล์ -->
+
+    <script type="module"
+            src="js/avatar.js"></script>
+
+    <!-- แสดงรูปโปรไฟล์บน Navbar -->
+
+    <script type="module"
+            src="js/navbar-avatar.js"></script>
 
 </body>
 

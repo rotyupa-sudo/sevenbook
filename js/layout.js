@@ -53,7 +53,7 @@ export async function loadLayout() {
 
         header.innerHTML = `
             <div class="top-bar">
-                ✦ เปิดโลกจินตนาการไปกับ SEVENBOOK ✦
+                ✦ WELCOME TO SEVENBOOK ✦
             </div>
 
             <header class="header">

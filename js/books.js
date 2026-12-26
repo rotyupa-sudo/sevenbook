@@ -604,8 +604,16 @@ async function initDetailsPage() {
                                     : "หนังสือถูกยืมหมด"
                             }
 
+                            
                         </button>
 
+                        <a href="books.html" class="detail-back-btn">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    เลือกหนังสือเพิ่มเติม
+
+</a>
                     </div>
 
                 </div>

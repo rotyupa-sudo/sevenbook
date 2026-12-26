@@ -29,7 +29,9 @@
 
     <div class="admin-layout">
 
-        <!-- Sidebar -->
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
 
         <aside class="admin-sidebar"
                id="adminSidebar">
@@ -119,9 +121,13 @@
 
         </aside>
 
-        <!-- Main Content -->
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
 
         <main class="admin-main">
+
+            <!-- Topbar -->
 
             <header class="admin-topbar">
 
@@ -170,6 +176,8 @@
 
             </header>
 
+            <!-- ข้อความแจ้งเตือน -->
+
             <div id="adminMessage"
                  class="admin-message"
                  role="alert"
@@ -178,38 +186,13 @@
 
             <div id="membersContent" hidden>
 
-                <!-- Banner -->
-
-                <section class="admin-welcome">
-
-                    <div>
-
-                        <span class="admin-eyebrow">
-
-                            MEMBER MANAGEMENT
-
-                        </span>
-
-                        <h2>ระบบจัดการสมาชิก</h2>
-
-                        <p>
-                            ดูแลบัญชีสมาชิกและตรวจสอบ
-                            ประวัติการยืม–คืนหนังสือ
-                        </p>
-
-                    </div>
-
-                    <div class="welcome-icon">
-
-                        <i class="fa-solid fa-users"></i>
-
-                    </div>
-
-                </section>
-
-                <!-- Member Statistics -->
+                <!-- =========================
+                     MEMBER STATISTICS
+                ========================== -->
 
                 <section class="member-admin-stats">
+
+                    <!-- สมาชิกทั้งหมด -->
 
                     <article class="stat-card stat-sky">
 
@@ -223,6 +206,8 @@
 
                     </article>
 
+                    <!-- สมาชิกที่เปิดใช้งาน -->
+
                     <article class="stat-card stat-yellow">
 
                         <i class="fa-solid fa-user-check"></i>
@@ -234,6 +219,8 @@
                         <span>บัญชีที่ใช้งานได้</span>
 
                     </article>
+
+                    <!-- สมาชิกที่ถูกระงับ -->
 
                     <article class="stat-card stat-orange">
 
@@ -249,7 +236,9 @@
 
                 </section>
 
-                <!-- Member Table -->
+                <!-- =========================
+                     MEMBER TABLE
+                ========================== -->
 
                 <section class="admin-card">
 
@@ -311,6 +300,8 @@
 
                     </div>
 
+                    <!-- ตารางรายชื่อสมาชิก -->
+
                     <div class="admin-table-wrapper">
 
                         <table class="admin-table">
@@ -355,6 +346,8 @@
 
                 </section>
 
+                <!-- Footer -->
+
                 <footer class="admin-footer">
 
                     © 2026 SEVENBOOK |
@@ -368,7 +361,9 @@
 
     </div>
 
-    <!-- Member Detail Modal -->
+    <!-- =========================
+         MEMBER DETAIL MODAL
+    ========================== -->
 
     <dialog id="memberModal"
             class="admin-modal"
@@ -396,6 +391,8 @@
         </div>
 
     </dialog>
+
+    <!-- JavaScript และ Supabase เดิม -->
 
     <script type="module"
             src="../js/admin-members.js">

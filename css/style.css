@@ -675,3 +675,80 @@ button:disabled {
 .back-to-books i {
     margin: 0;
 }
+
+/* =====================================
+   SEVENBOOK - 3D BOOK CARD COVER
+   หน้าแรกและหน้าหนังสือทั้งหมด
+===================================== */
+
+.book-card img {
+    display: block !important;
+
+    width: 85% !important;
+    max-width: 100% !important;
+
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+
+    margin: 0 auto !important;
+
+    border-radius: 2px 4px 4px 2px !important;
+
+    box-shadow:
+        1px 1px 0 #FFFFFF,
+        2px 2px 0 #CCCCCC,
+        3px 3px 0 #FFFFFF,
+        4px 4px 0 #CCCCCC,
+        5px 5px 0 #FFFFFF,
+        6px 6px 0 #CCCCCC,
+        7px 7px 0 #264DC6,
+        10px 12px 15px rgba(0, 0, 0, 0.22)
+        !important;
+
+    transform: none !important;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้ปกหนังสือ */
+
+.book-card:hover img {
+    transform: translateY(-5px) !important;
+}
+
+/* รองรับมือถือ */
+
+@media (max-width: 768px) {
+    .book-card img {
+        width: 82% !important;
+    }
+}
+
+/* =====================================
+   SEVENBOOK - RETRO BOOK CARD
+   กรอบหนังสือสีน้ำเงิน เงาสีเหลือง
+===================================== */
+
+.book-card {
+    background: #FFFFFF;
+
+    border: 1px solid #264DC6 !important;
+
+    border-radius: 12px !important;
+
+    box-shadow: 5px 5px 0 #FFC41D !important;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้การ์ดหนังสือ */
+
+.book-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 7px 9px 0 #FFC41D !important;
+}

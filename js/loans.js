@@ -24,7 +24,6 @@ function showMessage(message, type = "info") {
     box.textContent = message;
     box.className = `auth-message ${type}`;
     box.hidden = false;
-
 }
 
 // =================================
@@ -44,41 +43,63 @@ function toDateInputValue(date) {
         parts.find(p => p.type === type).value;
 
     return `${get("year")}-${get("month")}-${get("day")}`;
-
 }
 
 function formatDate(date) {
 
     if (!date) return "-";
 
-    return new Date(date).toLocaleDateString(
-        "th-TH",
-        {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "Asia/Bangkok"
-        }
-    );
-
+    return new Date(date).toLocaleDateString("th-TH", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Bangkok"
+    });
 }
-
-// วันที่แบบย่อสำหรับตาราง
 
 function formatShortDate(date) {
 
     if (!date) return "-";
 
-    return new Date(date).toLocaleDateString(
-        "th-TH",
-        {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            timeZone: "Asia/Bangkok"
-        }
-    );
+    return new Date(date).toLocaleDateString("th-TH", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Bangkok"
+    });
+}
 
+// =================================
+// คำนวณจำนวนวันที่เหลือ
+// =================================
+
+function getRemainingDays(dueDate) {
+
+    if (!dueDate) return null;
+
+    const date = new Date(dueDate);
+
+    if (Number.isNaN(date.getTime())) {
+        return null;
+    }
+
+    const today = toDateInputValue(new Date());
+
+    const due = toDateInputValue(date);
+
+    return Math.round(
+        (
+            Date.parse(due + "T00:00:00Z") -
+            Date.parse(today + "T00:00:00Z")
+        ) / 86400000
+    );
+}
+
+function isOverdue(loan) {
+
+    const days = getRemainingDays(loan.due_date);
+
+    return days !== null && days < 0;
 }
 
 // =================================
@@ -102,7 +123,6 @@ async function requireUser() {
         );
 
         return null;
-
     }
 
     const { data: profile, error: profileError } =
@@ -120,7 +140,6 @@ async function requireUser() {
         );
 
         return null;
-
     }
 
     if (profile.status !== "active") {
@@ -131,11 +150,9 @@ async function requireUser() {
         );
 
         return null;
-
     }
 
     return user;
-
 }
 
 // =================================
@@ -155,7 +172,6 @@ function setupImageFallback(container) {
                 );
 
                 img.src = "images/placeholder.svg";
-
             };
 
             img.addEventListener(
@@ -164,13 +180,10 @@ function setupImageFallback(container) {
             );
 
             if (img.complete && !img.naturalWidth) {
-
                 fallback();
-
             }
 
         });
-
 }
 
 // =================================
@@ -192,24 +205,19 @@ async function initBorrowPage() {
     if (!bookId || !/^\d+$/.test(bookId)) {
 
         content.innerHTML = `
-
             <div class="empty-message">
 
                 <h3>กรุณาเลือกหนังสือก่อน</h3>
 
                 <a href="books.html"
                    class="btn btn-blue">
-
                     เลือกหนังสือ
-
                 </a>
 
             </div>
-
         `;
 
         return;
-
     }
 
     try {
@@ -224,11 +232,7 @@ async function initBorrowPage() {
         );
 
         if (!book) {
-
-            throw new Error(
-                "ไม่พบหนังสือในระบบ"
-            );
-
+            throw new Error("ไม่พบหนังสือในระบบ");
         }
 
         const { data: existing, error: loanError } =
@@ -244,12 +248,11 @@ async function initBorrowPage() {
 
         const today = new Date();
 
-        const minDate =
-            toDateInputValue(today);
+        const minDate = toDateInputValue(today);
 
         const canBorrow =
-            book.available_quantity > 0
-            && !existing;
+            book.available_quantity > 0 &&
+            !existing;
 
         content.innerHTML = `
 
@@ -259,75 +262,57 @@ async function initBorrowPage() {
 
                     <div class="borrow-cover">
 
+                        <span class="borrow-category">
+                            ${escapeHTML(book.category)}
+                        </span>
+
                         <img
                             src="${safeCover(book.cover_url)}"
                             alt="${escapeHTML(book.title)}">
+
+                        <span class="borrow-available">
+                            ว่าง ${book.available_quantity}
+                            / ${book.total_quantity}
+                        </span>
 
                     </div>
 
                     <div class="borrow-info">
 
-                        <span class="detail-category">
-
-                            ${escapeHTML(book.category)}
-
-                        </span>
-
                         <h2>
-
                             ${escapeHTML(book.title)}
-
                         </h2>
 
                         <p class="borrow-author">
-
                             ผู้แต่ง:
                             ${escapeHTML(book.author)}
-
                         </p>
 
                         <p class="borrow-description">
-
                             ${escapeHTML(book.description)}
-
                         </p>
 
                         <div class="quantity-panel">
 
                             <div class="quantity-row">
-
                                 <span>จำนวนทั้งหมด</span>
-
                                 <strong>
-
                                     ${book.total_quantity} เล่ม
-
                                 </strong>
-
                             </div>
 
                             <div class="quantity-row">
-
                                 <span>กำลังถูกยืม</span>
-
                                 <strong class="borrowed-number">
-
                                     ${book.borrowed_quantity} เล่ม
-
                                 </strong>
-
                             </div>
 
                             <div class="quantity-row">
-
                                 <span>พร้อมให้ยืม</span>
-
                                 <strong>
-
                                     ${book.available_quantity} เล่ม
-
                                 </strong>
-
                             </div>
 
                         </div>
@@ -335,8 +320,6 @@ async function initBorrowPage() {
                     </div>
 
                 </div>
-
-                <!-- วันที่ยืมและกำหนดคืน -->
 
                 <div class="loan-date-panel">
 
@@ -347,9 +330,7 @@ async function initBorrowPage() {
                         <span>วันที่ยืมหนังสือ</span>
 
                         <strong>
-
                             ${formatDate(today)}
-
                         </strong>
 
                     </div>
@@ -374,41 +355,24 @@ async function initBorrowPage() {
                             required
                             ${canBorrow ? "" : "disabled"}>
 
-                        <p class="due-date-hint">
-
-                            กรุณาเลือกวันที่สะดวกนำหนังสือมาคืน
-
-                        </p>
-
                     </div>
 
                 </div>
 
-                <!-- เงื่อนไขการยืม -->
-
                 <div class="loan-notice">
 
                     <h3>
-
                         <i class="fa-solid fa-circle-info"></i>
-
                         เงื่อนไขการยืมหนังสือ
-
                     </h3>
 
                     <p>
-
-                        สมาชิกสามารถเลือกกำหนดวันคืนได้ด้วยตนเอง<br>
-
-                        กรุณารักษาหนังสือให้อยู่ในสภาพดี<br>
-
+                        สมาชิกสามารถเลือกกำหนดวันคืนได้ด้วยตนเอง
+                        กรุณารักษาหนังสือให้อยู่ในสภาพดี
                         กรุณาคืนหนังสือตามวันที่เลือก
-
                     </p>
 
                 </div>
-
-                <!-- ปุ่มยืนยันและยกเลิก -->
 
                 <div class="loan-actions">
 
@@ -447,7 +411,8 @@ async function initBorrowPage() {
 
                 borrowBook(
                     book.id,
-                    book.title
+                    book.title,
+                    book.cover_url
                 );
 
             });
@@ -459,20 +424,15 @@ async function initBorrowPage() {
         content.textContent =
             "ไม่สามารถโหลดข้อมูลหนังสือได้";
 
-        showMessage(
-            error.message,
-            "error"
-        );
-
+        showMessage(error.message, "error");
     }
-
 }
 
 // =================================
 // ยืนยันการยืมหนังสือ
 // =================================
 
-async function borrowBook(bookId, title) {
+async function borrowBook(bookId, title, coverUrl) {
 
     const button =
         document.getElementById("confirmBorrow");
@@ -494,7 +454,6 @@ async function borrowBook(bookId, title) {
         input.focus();
 
         return;
-
     }
 
     if (!input.reportValidity()) {
@@ -505,7 +464,6 @@ async function borrowBook(bookId, title) {
         );
 
         return;
-
     }
 
     const selectedDueDate = input.value;
@@ -515,16 +473,13 @@ async function borrowBook(bookId, title) {
     );
 
     const confirmed = confirm(
-
         `ยืนยันการยืมหนังสือ ${title}\n` +
         `กำหนดคืน: ${dueLabel}`
-
     );
 
     if (!confirmed) return;
 
     input.disabled = true;
-
     button.disabled = true;
 
     button.textContent =
@@ -543,94 +498,79 @@ async function borrowBook(bookId, title) {
 
         if (error) throw error;
 
+        const message =
+            document.getElementById("loanMessage");
+
+        if (message) {
+
+            message.hidden = true;
+            message.textContent = "";
+        }
+
         document.getElementById("borrowContent")
             .innerHTML = `
 
-            <div class="loan-success">
+                <div class="loan-success"
+                     role="status">
 
-                <i class="fa-solid fa-circle-check"></i>
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
 
-                <h2>ยืมหนังสือสำเร็จ!</h2>
-
-                <p>
-
-                    คุณได้ยืมหนังสือ
-
-                    ${escapeHTML(title)}
-
-                    เรียบร้อยแล้ว
-
-                </p>
-
-                <div class="success-due-date">
-
-                    <i class="fa-solid fa-calendar-check"></i>
-
-                    <span>
-
-                        กำหนดวันคืนหนังสือ
-
-                    </span>
-
-                    <h3>
-
-                        ${dueLabel}
-
-                    </h3>
-
-                    <p>
-
-                        กรุณาคืนหนังสือตามวันที่เลือก
-
-                    </p>
+                    <h2>ยืมหนังสือสำเร็จ!</h2>
 
                 </div>
 
-                <div class="loan-actions">
-
-                    <a href="books.html"
-                       class="btn btn-blue">
-
-                        เลือกหนังสือเพิ่มเติม
-
-                    </a>
-
-                    <a href="return.html"
-                       class="btn btn-primary">
-
-                        ดูหนังสือที่กำลังยืม
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        `;
-
-        showMessage(
-            "บันทึกรายการยืมหนังสือเรียบร้อยแล้ว",
-            "success"
-        );
+            `;
 
     } catch (error) {
 
         console.error(error);
 
-        showMessage(
-            error.message,
-            "error"
-        );
+        showMessage(error.message, "error");
 
         input.disabled = false;
-
         button.disabled = false;
 
         button.textContent =
             "ยืนยันการยืมหนังสือ";
+    }
+}
 
+// =================================
+// อัปเดตการ์ดสรุปจำนวนหนังสือ
+// =================================
+
+function updateReturnSummary(loans) {
+
+    const total = loans.length;
+
+    const overdue = loans.filter(
+        loan => isOverdue(loan)
+    ).length;
+
+    const normal = total - overdue;
+
+    const totalElement =
+        document.getElementById("returnTotal");
+
+    const normalElement =
+        document.getElementById("returnNormal");
+
+    const overdueElement =
+        document.getElementById("returnOverdue");
+
+    if (totalElement) {
+        totalElement.textContent = total;
     }
 
+    if (normalElement) {
+        normalElement.textContent = normal;
+    }
+
+    if (overdueElement) {
+        overdueElement.textContent = overdue;
+    }
 }
 
 // =================================
@@ -650,9 +590,14 @@ async function initReturnPage() {
     const search =
         document.getElementById("returnSearch");
 
+    const statusSelect =
+        document.getElementById("returnStatus");
+
     let currentFilter =
+        statusSelect?.value ||
         document.querySelector(".return-filter.active")
-            ?.dataset.filter || "all";
+            ?.dataset.filter ||
+        "all";
 
     try {
 
@@ -681,29 +626,13 @@ async function initReturnPage() {
 
         const loans = data || [];
 
-        // ตรวจสอบสถานะตามวันที่ประเทศไทย
-
-        function isOverdue(loan) {
-
-            if (!loan.due_date) return false;
-
-            const today =
-                toDateInputValue(new Date());
-
-            const dueDate =
-                toDateInputValue(
-                    new Date(loan.due_date)
-                );
-
-            return dueDate < today;
-
-        }
+        updateReturnSummary(loans);
 
         // =================================
-        // แสดงตารางคืนหนังสือ
+        // แสดงการ์ดหนังสือ
         // =================================
 
-        function renderReturnTable() {
+        function renderReturnCards() {
 
             const keyword =
                 (search?.value || "")
@@ -732,7 +661,6 @@ async function initReturnPage() {
                         );
 
                     const matchSearch =
-
                         `${book.title || ""} ${book.author || ""}`
                             .toLowerCase()
                             .includes(keyword);
@@ -743,128 +671,126 @@ async function initReturnPage() {
 
             list.innerHTML = `
 
-                <div class="return-table-wrapper">
+                <div class="return-list-heading">
 
-                    <table class="return-table">
+                    <h2>
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        รายการหนังสือที่กำลังยืม
+                    </h2>
 
-                        <thead>
+                    <span>
+                        ${filteredLoans.length} รายการ
+                    </span>
 
-                            <tr>
+                </div>
 
-                                <th scope="col">
-                                    หนังสือ
-                                </th>
+                <div class="return-card-grid">
 
-                                <th scope="col">
-                                    วันที่ยืม
-                                </th>
+                    ${
+                        filteredLoans.length === 0
 
-                                <th scope="col">
-                                    กำหนดคืน
-                                </th>
+                        ? `
 
-                                <th scope="col">
-                                    สถานะ
-                                </th>
+                            <div class="return-empty">
 
-                                <th scope="col">
-                                    จัดการ
-                                </th>
+                                <div class="return-empty-icon">
 
-                            </tr>
+                                    <i class="fa-solid fa-book-open"></i>
 
-                        </thead>
+                                </div>
 
-                        <tbody>
+                                <h3>
+                                    ${
+                                        loans.length === 0
+                                        ? "ไม่มีหนังสือที่กำลังยืม"
+                                        : "ไม่พบรายการหนังสือ"
+                                    }
+                                </h3>
 
-                            ${
+                                <p>
+                                    ${
+                                        loans.length === 0
+                                        ? "เลือกหนังสือนิทานที่คุณชื่นชอบเพื่อเริ่มต้นการอ่าน"
+                                        : "ลองเปลี่ยนคำค้นหาหรือตัวกรองสถานะ"
+                                    }
+                                </p>
 
-                                filteredLoans.length === 0
+                            </div>
 
-                                ? `
+                        `
 
-                                    <tr>
+                        : filteredLoans.map(loan => {
 
-                                        <td colspan="5"
-                                            class="return-empty">
+                            const book =
+                                loan.books || {};
 
-                                            ไม่พบรายการหนังสือ
+                            const overdue =
+                                isOverdue(loan);
 
-                                        </td>
+                            const remainingDays =
+                                getRemainingDays(loan.due_date);
 
-                                    </tr>
+                            let daysText = "";
 
-                                `
+                            if (remainingDays === null) {
 
-                                : filteredLoans.map(loan => {
+                                daysText =
+                                    "ไม่ระบุกำหนดวันคืน";
 
-                                    const book =
-                                        loan.books || {};
+                            } else if (remainingDays < 0) {
 
-                                    const overdue =
-                                        isOverdue(loan);
+                                daysText =
+                                    `เกินกำหนดคืน ${Math.abs(remainingDays)} วัน`;
 
-                                    return `
+                            } else if (remainingDays === 0) {
 
-                                        <tr>
+                                daysText =
+                                    "ครบกำหนดคืนวันนี้";
 
-                                            <!-- ข้อมูลหนังสือ -->
+                            } else {
 
-                                            <td>
+                                daysText =
+                                    `เหลือเวลาอีก ${remainingDays} วัน`;
+                            }
 
-                                                <div class="return-book">
+                            return `
 
-                                                    <img
-                                                        src="${safeCover(book.cover_url)}"
-                                                        alt="${escapeHTML(book.title || "หนังสือ")}">
+                                <article class="return-card">
 
-                                                    <div>
+                                    <div class="return-card-header">
 
-                                                        <h3>
+                                        <span>
+                                            <i class="fa-solid fa-book-bookmark"></i>
+                                            หนังสือที่กำลังยืม
+                                        </span>
 
-                                                            ${escapeHTML(
-                                                                book.title || "หนังสือ"
-                                                            )}
+                                        <span>
+                                            SEVENBOOK
+                                        </span>
 
-                                                        </h3>
+                                    </div>
 
-                                                        <p>
+                                    <div class="return-card-body">
 
-                                                            ${escapeHTML(
-                                                                book.author || ""
-                                                            )}
+                                        <div class="return-book">
 
-                                                        </p>
+                                            <div class="return-cover">
 
-                                                    </div>
+                                                <img
+                                                    src="${safeCover(book.cover_url)}"
+                                                    alt="${escapeHTML(book.title || "หนังสือ")}">
 
-                                                </div>
+                                            </div>
 
-                                            </td>
+                                            <div class="return-book-info">
 
-                                            <!-- วันที่ยืม -->
+                                                <h3>
+                                                    ${escapeHTML(book.title || "หนังสือ")}
+                                                </h3>
 
-                                            <td class="return-date">
-
-                                                ${formatShortDate(
-                                                    loan.borrow_date
-                                                )}
-
-                                            </td>
-
-                                            <!-- กำหนดคืน -->
-
-                                            <td class="return-date">
-
-                                                ${formatShortDate(
-                                                    loan.due_date
-                                                )}
-
-                                            </td>
-
-                                            <!-- สถานะ -->
-
-                                            <td>
+                                                <p>
+                                                    ${escapeHTML(book.author || "")}
+                                                </p>
 
                                                 <span class="loan-status ${
                                                     overdue
@@ -872,62 +798,101 @@ async function initReturnPage() {
                                                     : "loan-normal"
                                                 }">
 
+                                                    <i class="fa-solid ${
+                                                        overdue
+                                                        ? "fa-circle-exclamation"
+                                                        : "fa-circle-check"
+                                                    }"></i>
+
                                                     ${
                                                         overdue
                                                         ? "เกินกำหนดคืน"
+                                                        : remainingDays === null
+                                                        ? "ไม่ระบุกำหนดคืน"
                                                         : "ยังไม่เกินกำหนด"
                                                     }
 
                                                 </span>
 
-                                            </td>
+                                            </div>
 
-                                            <!-- ปุ่มคืนหนังสือ -->
+                                        </div>
 
-                                            <td>
+                                        <div class="return-date-grid">
 
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-primary return-btn"
-                                                    data-id="${escapeHTML(
-                                                        String(loan.id)
-                                                    )}">
+                                            <div class="return-date-box">
 
-                                                    <i class="fa-solid fa-rotate-left"></i>
+                                                <span>
+                                                    <i class="fa-solid fa-calendar"></i>
+                                                    วันที่ยืมหนังสือ
+                                                </span>
 
-                                                    คืนหนังสือ
+                                                <strong>
+                                                    ${formatShortDate(loan.borrow_date)}
+                                                </strong>
 
-                                                </button>
+                                            </div>
 
-                                            </td>
+                                            <div class="return-date-box">
 
-                                        </tr>
+                                                <span>
+                                                    <i class="fa-solid fa-calendar-check"></i>
+                                                    กำหนดวันคืน
+                                                </span>
 
-                                    `;
+                                                <strong>
+                                                    ${formatShortDate(loan.due_date)}
+                                                </strong>
 
-                                }).join("")
+                                            </div>
 
-                            }
+                                        </div>
 
-                        </tbody>
+                                        <div class="return-days ${
+                                            overdue ? "is-overdue" : ""
+                                        }">
 
-                    </table>
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            ${daysText}
+
+                                        </div>
+
+                                        <div class="return-card-actions">
+
+                                            <button
+                                                type="button"
+                                                class="btn btn-primary return-btn"
+                                                data-id="${escapeHTML(String(loan.id))}">
+
+                                                <i class="fa-solid fa-rotate-left"></i>
+
+                                                คืนหนังสือ
+
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            `;
+
+                        }).join("")
+                    }
 
                 </div>
-
-                <!-- ด้านล่างตาราง -->
 
                 <div class="return-bottom">
 
                     <p>
-
                         แสดง ${filteredLoans.length}
                         จาก ${loans.length} รายการ
-
                     </p>
 
                     <a href="books.html"
-                       class="btn btn-primary">
+                       class="btn btn-blue">
 
                         <i class="fa-solid fa-book-open"></i>
 
@@ -940,8 +905,6 @@ async function initReturnPage() {
             `;
 
             setupImageFallback(list);
-
-            // กำหนดการทำงานให้ปุ่มคืนหนังสือ
 
             list.querySelectorAll(".return-btn")
                 .forEach(button => {
@@ -956,11 +919,10 @@ async function initReturnPage() {
                     };
 
                 });
-
         }
 
         // =================================
-        // ตัวกรองสถานะหนังสือ
+        // ตัวกรองสถานะ
         // =================================
 
         filters.forEach(button => {
@@ -969,6 +931,10 @@ async function initReturnPage() {
 
                 currentFilter =
                     button.dataset.filter;
+
+                if (statusSelect) {
+                    statusSelect.value = currentFilter;
+                }
 
                 filters.forEach(item => {
 
@@ -987,7 +953,7 @@ async function initReturnPage() {
 
                 });
 
-                renderReturnTable();
+                renderReturnCards();
 
             };
 
@@ -1000,16 +966,12 @@ async function initReturnPage() {
         if (search) {
 
             search.oninput = () => {
-
-                renderReturnTable();
-
+                renderReturnCards();
             };
 
         }
 
-        // แสดงตารางครั้งแรก
-
-        renderReturnTable();
+        renderReturnCards();
 
     } catch (error) {
 
@@ -1018,13 +980,8 @@ async function initReturnPage() {
         list.textContent =
             "ไม่สามารถโหลดรายการยืมได้";
 
-        showMessage(
-            error.message,
-            "error"
-        );
-
+        showMessage(error.message, "error");
     }
-
 }
 
 // =================================
@@ -1036,9 +993,7 @@ async function returnBook(loanId, button) {
     if (button.disabled) return;
 
     const confirmed = confirm(
-
         "คุณต้องการยืนยันการคืนหนังสือหรือไม่?"
-
     );
 
     if (!confirmed) return;
@@ -1060,14 +1015,11 @@ async function returnBook(loanId, button) {
         if (error) throw error;
 
         showMessage(
-
             "คืนหนังสือสำเร็จ ขอบคุณที่ใช้บริการ",
-
             "success"
-
         );
 
-        // โหลดรายการใหม่หลังคืนหนังสือ
+        // โหลดข้อมูลและอัปเดตจำนวนใหม่
 
         await initReturnPage();
 
@@ -1075,23 +1027,15 @@ async function returnBook(loanId, button) {
 
         console.error(error);
 
-        showMessage(
-            error.message,
-            "error"
-        );
+        showMessage(error.message, "error");
 
         button.disabled = false;
 
         button.innerHTML = `
-
             <i class="fa-solid fa-rotate-left"></i>
-
             คืนหนังสือ
-
         `;
-
     }
-
 }
 
 // =================================
@@ -1115,7 +1059,6 @@ async function init() {
         await initReturnPage();
 
     }
-
 }
 
 init().catch(error => {
@@ -1123,11 +1066,8 @@ init().catch(error => {
     console.error(error);
 
     showMessage(
-
         "เกิดข้อผิดพลาดในการเชื่อมต่อระบบ",
-
         "error"
-
     );
 
 });

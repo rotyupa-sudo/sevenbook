@@ -599,3 +599,27 @@
     flex: 1;
     width: 100%;
 }
+
+/* =====================================
+   HOME - 3D BOOK COVER
+===================================== */
+
+body .book-grid .book-card img {
+    width: 85% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+
+    border-radius: 2px 4px 4px 2px !important;
+
+    box-shadow:
+        1px 1px 0 #FFFFFF,
+        2px 2px 0 #CCCCCC,
+        3px 3px 0 #FFFFFF,
+        4px 4px 0 #CCCCCC,
+        5px 5px 0 #FFFFFF,
+        6px 6px 0 #CCCCCC,
+        7px 7px 0 #264DC6,
+        10px 12px 15px rgba(0, 0, 0, 0.22)
+        !important;
+}
